@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 0.1.0
+version: 0.2.0
 last_updated_on: '2026-11-24'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -174,7 +174,7 @@ slots:
     required: true
   sample_type:
     description: Indicates if the sample is derived from a metastatic lesion
-    range: string
+    range: sample_type_enum
   sampleId:
     description: Sample identifier
     range: string
@@ -182,7 +182,7 @@ slots:
   sex:
     description: Biological sex of the subject as reported or inferred by sex-specific
       biological traits
-    range: string
+    range: sex_enum
     required: true
   smoker:
     description: Tobacco smoking behavior.  Assign `Non-smoker (finding)` only when
@@ -296,7 +296,7 @@ slots:
   vital_status:
     description: Indicates whether a person is alive or deceased at a specific point
       in time.
-    range: string
+    range: vital_status_enum
 enums:
   age_group_enum:
     permissible_values:
@@ -435,6 +435,30 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+  sample_type_enum:
+    permissible_values:
+      Primary Neoplasm:
+        meaning: NCIT:C8509
+      Metastatic Neoplasm:
+        meaning: NCIT:C3261
+      Recurrent Neoplasm:
+        meaning: NCIT:C4798
+      Neoplasm:
+        meaning: NCIT:C3262
+      Benign Neoplasm:
+        meaning: NCIT:C3677
+      Locally Recurrent Disease:
+        meaning: NCIT:C176551
+      Clinical Relapse:
+        meaning: NCIT:C191345
+      Distant Metastasis:
+        meaning: NCIT:C18206
+  sex_enum:
+    permissible_values:
+      Female:
+        meaning: NCIT:C16576
+      Male:
+        meaning: NCIT:C20197
   smoker_enum:
     permissible_values:
       Smoker (finding):
@@ -511,9 +535,22 @@ enums:
         is_direct: false
   tumor_staging_ajcc_enum:
     permissible_values:
-      '0': null
-      I: null
-      II: null
-      III: null
-      IV: null
+      '0':
+        meaning: NCIT:C28051
+      I:
+        meaning: NCIT:C27966
+      II:
+        meaning: NCIT:C28054
+      III:
+        meaning: NCIT:C27970
+      IV:
+        meaning: NCIT:C27971
       III/IV: null
+  vital_status_enum:
+    permissible_values:
+      Dead:
+        meaning: NCIT:C28554
+      Alive:
+        meaning: NCIT:C37987
+      Unknown:
+        meaning: NCIT:C17998

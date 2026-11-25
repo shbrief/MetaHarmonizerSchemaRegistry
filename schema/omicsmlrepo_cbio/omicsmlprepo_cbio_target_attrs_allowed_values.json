@@ -7,6 +7,20 @@
     "Adult",
     "Elderly"
   ],
+  "sample_type": [
+    "Primary Neoplasm",
+    "Metastatic Neoplasm",
+    "Recurrent Neoplasm",
+    "Neoplasm",
+    "Benign Neoplasm",
+    "Locally Recurrent Disease",
+    "Clinical Relapse",
+    "Distant Metastasis"
+  ],
+  "sex": [
+    "Female",
+    "Male"
+  ],
   "smoker": [
     "Smoker (finding)",
     "Non-smoker (finding)",
@@ -20,5 +34,10 @@
     "III",
     "IV",
     "III/IV"
+  ],
+  "vital_status": [
+    "Dead",
+    "Alive",
+    "Unknown"
   ]
 }

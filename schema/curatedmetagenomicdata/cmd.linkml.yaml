@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/cmd
 name: cmd
-version: 0.2.0
+version: 0.3.0
 last_updated_on: '2026-11-24'
 description: cmd schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -680,8 +680,10 @@ enums:
         meaning: FMA:55650
   westernized_enum:
     permissible_values:
-      'Yes': null
-      'No': null
+      'Yes':
+        meaning: NCIT:C49488
+      'No':
+        meaning: NCIT:C49487
   age_group_enum:
     permissible_values:
       Newborn:
@@ -741,8 +743,10 @@ enums:
       dizygotic: null
   antibiotics_current_use_enum:
     permissible_values:
-      'Yes': null
-      'No': null
+      'Yes':
+        meaning: NCIT:C49488
+      'No':
+        meaning: NCIT:C49487
   dietary_restriction_enum:
     permissible_values:
       omnivore: null
@@ -793,12 +797,16 @@ enums:
         is_direct: false
   disease_response_orr_enum:
     permissible_values:
-      'Yes': null
-      'No': null
+      'Yes':
+        meaning: NCIT:C49488
+      'No':
+        meaning: NCIT:C49487
   disease_response_pfs_enum:
     permissible_values:
-      'Yes': null
-      'No': null
+      'Yes':
+        meaning: NCIT:C49488
+      'No':
+        meaning: NCIT:C49487
   disease_response_recist_enum:
     permissible_values:
       RECIST Complete Response:
@@ -855,12 +863,16 @@ enums:
         meaning: NCIT:C114093
   obgyn_birth_control_enum:
     permissible_values:
-      'Yes': null
-      'No': null
+      'Yes':
+        meaning: NCIT:C49488
+      'No':
+        meaning: NCIT:C49487
   obgyn_lactating_enum:
     permissible_values:
-      'Yes': null
-      'No': null
+      'Yes':
+        meaning: NCIT:C49488
+      'No':
+        meaning: NCIT:C49487
   obgyn_menopause_enum:
     include:
     - reachable_from:
@@ -897,15 +909,22 @@ enums:
         is_direct: false
   tumor_staging_ajcc_enum:
     permissible_values:
-      '0': null
-      I: null
-      II: null
-      III: null
-      IV: null
+      '0':
+        meaning: NCIT:C28051
+      I:
+        meaning: NCIT:C27966
+      II:
+        meaning: NCIT:C28054
+      III:
+        meaning: NCIT:C27970
+      IV:
+        meaning: NCIT:C27971
       I/II: null
       III/IV: null
-      IIIA: null
-      IIIB: null
+      IIIA:
+        meaning: NCIT:C27977
+      IIIB:
+        meaning: NCIT:C27978
   disease_response_os_unit_enum:
     permissible_values:
       Day:
