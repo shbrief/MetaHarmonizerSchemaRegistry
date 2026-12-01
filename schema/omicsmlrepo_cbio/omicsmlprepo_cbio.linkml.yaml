@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 0.4.0
+version: 0.5.0
 last_updated_on: '2026-12-01'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -160,7 +160,7 @@ slots:
     description: .nan
     range: molecular_subtype_enum
     comments:
-    - 'Values should be descendants of: NCIT:C2950, NCIT:C97926, NCIT:C3367, NCIT:C16612'
+    - 'Values should be descendants of: NCIT:C2950, NCIT:C97926, NCIT:C77140, NCIT:C16612'
   oncotree_code:
     description: A unique identifier assigned to a specific cancer type within the
       open-source OncoTree classification system.
@@ -200,7 +200,8 @@ slots:
     range: specimen_type_enum
     multivalued: true
     comments:
-    - 'Values should be descendants of: NCIT:C19157, NCIT:C12219'
+    - 'Values should be descendants of: NCIT:C19157, NCIT:C12219, excluding the branches
+      of: NCIT:C21599, NCIT:C34070'
   study_design:
     description: 'A plan detailing how a study will be performed in order to represent
       the phenomenon under examination, to answer the research questions that have
@@ -442,7 +443,7 @@ enums:
     - reachable_from:
         source_ontology: obo:ncit
         source_nodes:
-        - NCIT:C3367
+        - NCIT:C77140
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
@@ -503,6 +504,23 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+    minus:
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C21599
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+        include_self: true
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C34070
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+        include_self: true
   target_condition_enum:
     include:
     - reachable_from:
