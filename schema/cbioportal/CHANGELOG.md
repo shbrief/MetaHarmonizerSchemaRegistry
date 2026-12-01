@@ -7,6 +7,23 @@ is tagged `cbioportal-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [0.2.0] - 2026-11-24
+
+- Term IDs filled in (NCIt), in both `cbioportal_schema.csv` and
+  `cbioportal_schema_clinical_only.csv`:
+  - `DFS_STATUS`: `0:DiseaseFree` → `NCIT:C173158` (Disease Free),
+    `1:Recurred/Progressed` → `NCIT:C14173` (Recurrent). One ID per label is
+    allowed, so progression (`NCIT:C25254`, Progressive) is named in the
+    description.
+  - `OS_STATUS`: `1:DECEASED` → `NCIT:C28554` (Dead), `0:LIVING` →
+    `NCIT:C37987` (Alive).
+  - `TREATMENT_TYPE` (`cbioportal_schema.csv`): `Medical Therapy` →
+    `NCIT:C15986` (Pharmacotherapy), `Radiation Therapy` → `NCIT:C15313`.
+- `STYLE_SHAPE`: `corpus.type` is now `custom_enum`. The shapes are a
+  cBioPortal display setting, not ontology terms. Labels are unchanged.
+- `cbioportal.linkml.yaml` rebuilt: the enums carry `meaning` IDs.
+
+
 ## [0.1.1] - 2026-11-24
 
 - `cbioportal_schema_internal.csv` is a working list: it stays in this

@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/cbioportal
 name: cbioportal
-version: 0.1.1
+version: 0.2.0
 last_updated_on: '2026-11-24'
 description: cbioportal schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -80,7 +80,8 @@ slots:
     range: float
   DFS_STATUS:
     description: 'Disease free status since initial treatment. Value must be prefixed
-      with 0: (no event) or 1: (event occurred).'
+      with 0: (no event) or 1: (event occurred). 1:Recurred/Progressed carries NCIT:C14173
+      (Recurrent); it also covers progression (NCIT:C25254, Progressive).'
     range: DFS_STATUS_enum
   GENDER:
     description: Gender or sex of the patient.
@@ -281,12 +282,16 @@ slots:
 enums:
   DFS_STATUS_enum:
     permissible_values:
-      0:DiseaseFree: null
-      1:Recurred/Progressed: null
+      0:DiseaseFree:
+        meaning: NCIT:C173158
+      1:Recurred/Progressed:
+        meaning: NCIT:C14173
   OS_STATUS_enum:
     permissible_values:
-      1:DECEASED: null
-      0:LIVING: null
+      1:DECEASED:
+        meaning: NCIT:C28554
+      0:LIVING:
+        meaning: NCIT:C37987
   SAMPLE_TYPE_enum:
     permissible_values:
       recurrence: null
@@ -337,5 +342,7 @@ enums:
       camera: null
   TREATMENT_TYPE_enum:
     permissible_values:
-      Medical Therapy: null
-      Radiation Therapy: null
+      Medical Therapy:
+        meaning: NCIT:C15986
+      Radiation Therapy:
+        meaning: NCIT:C15313

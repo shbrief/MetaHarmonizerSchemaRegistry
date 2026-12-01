@@ -7,6 +7,48 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [0.3.0] - 2026-12-01
+
+- `histological_subtype`: `dynamic.enum` roots narrowed from
+  `NCIT:C41009|NCIT:C7057|NCIT:C21599` to `NCIT:C28099` (Disease Morphology
+  Qualifier, 219 descendants in NCIt 26.10d; was about 56,500). **Breaking:**
+  values outside the C28099 branch no longer validate.
+  - `NCIT:C7057` (Disease, Disorder or Finding) and `NCIT:C21599` (Microanatomic
+    Structure) repeated the whole vocabulary of other fields: C7057 is the
+    `disease_type` root, and C21599 sits under `NCIT:C12219`, the `body_site`
+    and `specimen_type` root. Morphology terms under `NCIT:C4741` (Neoplasm by
+    Morphology) belong to `cancer_type` and `cancer_type_detailed`
+    (`NCIT:C3262`).
+  - `NCIT:C41009` (Qualifier) contained general, anatomy and stage qualifiers
+    ("Primary", "Localized", "Occult Stage") as well as the morphology ones.
+  - Of the 205 NCIt IDs on "Histological" rows of the curated cBioPortal
+    subtype map (OmicsMLRepoData
+    `cBioPortalData/maps/cBioPortal_disease_cancer_subtype_map.csv`), 90 are
+    under C28099; the previous roots covered 167. Most of the rest are
+    neoplasm or anatomy names, which are values of `cancer_type` or
+    `body_site`.
+- `omicsmlprepo_cbio.linkml.yaml` rebuilt.
+- The heading instruction above, broken by the 0.2.0 entry, is restored.
+
+## [0.2.0] - 2026-11-24
+
+- `sample_type`, `sex`, `vital_status`: `corpus.type` is now `static_enum`
+  (it was `NA`). `allowedvalues` are now split with `|` instead of `;`, and NCIt
+  IDs are filled in. The LinkML schema now validates these three fields against
+  their label lists; they were free strings before.
+  - `sample_type`: `NCIT:C8509|NCIT:C3261|NCIT:C4798|NCIT:C3262|NCIT:C3677|NCIT:C176551|NCIT:C191345|NCIT:C18206`.
+  - `sex`: `NCIT:C16576|NCIT:C20197` (the same IDs as cmd).
+  - `vital_status`: `NCIT:C28554|NCIT:C37987|NCIT:C17998`.
+- `sample_type`: the label `Benigh Neoplasm` is corrected to
+  `Benign Neoplasm`. **Breaking:** curated values spelled `Benigh Neoplasm` no
+  longer match the list.
+- `tumor_staging_ajcc`: IDs for `0`, `I`, `II`, `III`, `IV` (generic NCIt
+  stage terms `NCIT:C28051`, `C27966`, `C28054`, `C27970`, `C27971`). The
+  range `III/IV` has no term and keeps an empty slot.
+- `omicsmlprepo_cbio.linkml.yaml` and
+  `omicsmlprepo_cbio_target_attrs_allowed_values.json` rebuilt.
+
+
 ## [0.1.0] - 2026-11-24
 
 Baseline: the first versioned state, after the switch from the Google Sheet to

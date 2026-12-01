@@ -1,10 +1,10 @@
 "col.name","col.class","unique","required","multiplevalues","delimiter","separator","description","corpus.type","allowedvalues","static.enum","dynamic.enum","dynamic.enum.property"
 "AGE","integer","non-unique","optional",FALSE,NA,NA,"Age at which the condition or disease was first diagnosed, in years.","integer","[0-9]+",NA,NA,NA
 "DFS_MONTHS","double","non-unique","optional",FALSE,NA,NA,"Disease free survival in months since initial treatment.","numeric",NA,NA,NA,NA
-"DFS_STATUS","character","non-unique","optional",FALSE,NA,NA,"Disease free status since initial treatment. Value must be prefixed with 0: (no event) or 1: (event occurred).","static_enum","0:DiseaseFree|1:Recurred/Progressed",NA,NA,NA
+"DFS_STATUS","character","non-unique","optional",FALSE,NA,NA,"Disease free status since initial treatment. Value must be prefixed with 0: (no event) or 1: (event occurred). 1:Recurred/Progressed carries NCIT:C14173 (Recurrent); it also covers progression (NCIT:C25254, Progressive).","static_enum","0:DiseaseFree|1:Recurred/Progressed","NCIT:C173158|NCIT:C14173",NA,NA
 "GENDER","character","non-unique","optional",FALSE,NA,NA,"Gender or sex of the patient.","any",".+",NA,NA,NA
 "OS_MONTHS","double","non-unique","optional",FALSE,NA,NA,"Overall survival in months since initial diagnosis.","numeric",NA,NA,NA,NA
-"OS_STATUS","character","non-unique","optional",FALSE,NA,NA,"Overall patient survival status. Value must be prefixed with 0: (no event) or 1: (event occurred).","static_enum","1:DECEASED|0:LIVING",NA,NA,NA
+"OS_STATUS","character","non-unique","optional",FALSE,NA,NA,"Overall patient survival status. Value must be prefixed with 0: (no event) or 1: (event occurred).","static_enum","1:DECEASED|0:LIVING","NCIT:C28554|NCIT:C37987",NA,NA
 "PATIENT_DISPLAY_NAME","character","non-unique","optional",FALSE,NA,NA,"Patient display name shown in the patient view header.","any",NA,NA,NA,NA
 "PATIENT_ID","character","non-unique","required",FALSE,NA,NA,"Unique patient identifier. Allowed characters: numbers, letters, points, underscores, and hyphens.","regexp","[0-9a-zA-Z._-]+",NA,NA,NA
 "SEX","character","non-unique","optional",FALSE,NA,NA,"Sex of the patient.","any",".+",NA,NA,NA
@@ -43,11 +43,11 @@
 "STATUS","character","non-unique","optional",FALSE,NA,NA,"Status value for timeline STATUS events (e.g. best response, stage progression).","any",".+",NA,NA,NA
 "STOP_DATE","integer","non-unique","optional",FALSE,NA,NA,"End date of event in days from diagnosis. Blank for point-in-time events.","integer","[0-9]+",NA,NA,NA
 "STYLE_COLOR","character","non-unique","optional",FALSE,NA,NA,"Hexadecimal color value for rendering this event (e.g. #ffffff).","regexp","#[0-9a-fA-F]{6}",NA,NA,NA
-"STYLE_SHAPE","character","non-unique","optional",FALSE,NA,NA,"Shape for rendering this event in timeline.","static_enum","circle|square|triangle|diamond|star|camera",NA,NA,NA
+"STYLE_SHAPE","character","non-unique","optional",FALSE,NA,NA,"Shape for rendering this event in timeline.","custom_enum","circle|square|triangle|diamond|star|camera",NA,NA,NA
 "SUBTYPE","character","non-unique","optional",FALSE,NA,NA,"Treatment subtype. Medical: Chemotherapy, Hormone Therapy, Targeted Therapy, etc. Radiation: WPRT, IVRT, etc.","any",".+",NA,NA,NA
 "TEST","character","non-unique","optional",FALSE,NA,NA,"Type of test performed (timeline LAB_TEST event).","any",".+",NA,NA,NA
 "TL_PATIENT_ID","character","non-unique","required",FALSE,NA,NA,"Patient ID from the dataset (timeline context).","any",".+",NA,NA,NA
 "TL_RESULT","character","non-unique","optional",FALSE,NA,NA,"Result value for lab test or imaging.","any",".+",NA,NA,NA
 "TL_SAMPLE_ID","character","non-unique","optional",FALSE,NA,NA,"Links timeline event to a sample.","any",".+",NA,NA,NA
 "TL_SOURCE","character","non-unique","optional",FALSE,NA,NA,"Source/location where event was performed.","any",".+",NA,NA,NA
-"TREATMENT_TYPE","character","non-unique","optional",FALSE,NA,NA,"Treatment type (timeline TREATMENT event).","static_enum","Medical Therapy|Radiation Therapy",NA,NA,NA
+"TREATMENT_TYPE","character","non-unique","optional",FALSE,NA,NA,"Treatment type (timeline TREATMENT event).","static_enum","Medical Therapy|Radiation Therapy","NCIT:C15986|NCIT:C15313",NA,NA

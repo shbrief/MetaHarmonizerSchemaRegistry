@@ -7,6 +7,19 @@ is tagged `cmd-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [0.3.0] - 2026-11-24
+
+- `westernized`, `antibiotics_current_use`, `disease_response_orr`,
+  `disease_response_pfs`, `obgyn_birth_control`, `obgyn_lactating`: the
+  retired `binary` type becomes `static_enum`. The labels stay `Yes|No`, with
+  IDs `NCIT:C49488|NCIT:C49487`.
+- `tumor_staging_ajcc`: IDs for `0`, `I`, `II`, `III`, `IV`, `IIIA`, `IIIB`
+  (generic NCIt stage terms `NCIT:C28051`, `C27966`, `C28054`, `C27970`,
+  `C27971`, `C27977`, `C27978`). The ranges `I/II` and `III/IV` have no term
+  and keep empty slots.
+- `cmd.linkml.yaml` rebuilt: the enums carry `meaning` IDs.
+
+
 ## [0.2.0] - 2026-11-24
 
 - `disease`, `disease_details`, `target_condition`: the obsolete root
