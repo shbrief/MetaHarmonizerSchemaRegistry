@@ -7,6 +7,40 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [0.4.0] - 2026-12-01
+
+- New optional column `dynamic.enum.exclude`: a `|` list of CURIEs whose
+  branches (the term and all its descendants) are removed from the
+  `dynamic.enum` roots. See
+  [docs/target_schema.md](../../docs/target_schema.md#4-ontology-backed-fields-dynamicenum).
+- `body_site`: root `NCIT:C12219` (Anatomic Structure, System, or Substance)
+  kept, with `NCIT:C21599` (Microanatomic Structure) and `NCIT:C34070` (Cell
+  Part) excluded. The value list shrinks from 7,717 to 4,506 terms in NCIt
+  26.10d. **Breaking:** values in those branches no longer validate.
+  - The excluded branches held 998 genomic coordinates ("12: 54646826-54652835",
+    under C64389 Genomic Feature Physical Location), 1,069 cytobands ("5p13.1",
+    "15q11-q13"), about 500 cells and about 300 macromolecular structures:
+    none of them is a body site.
+  - Of the 525 NCIt IDs in the curated cBioPortal body-site map (OmicsMLRepoData
+    `cBioPortalData/maps/cBioPortal_body_site_map.csv`), the old root covered
+    414 and the new one covers 413; only `NCIT:C12474` (B-Lymphocyte) drops out.
+    The other 111 are qualifiers and findings ("Lower", "Distal", "Nodule",
+    "Pleural Effusion") outside any anatomy root.
+- `disease_type`, `target_condition`: `dynamic.enum` roots narrowed from
+  `NCIT:C7057|MONDO:0000001` to
+  `NCIT:C2991|NCIT:C100104|NCIT:C36278|MONDO:0000001`, as in `cmd` 0.4.0.
+  **Breaking.** `NCIT:C7057` (Disease, Disorder or Finding) includes
+  `NCIT:C3367` (Finding), mostly CTCAE grades and TNM findings (about 14,600
+  terms that are not diseases); only its Sign or Symptom (`NCIT:C100104`) and
+  Finding by Site or System (`NCIT:C36278`) branches are kept. The NCIt part
+  shrinks from 50,833 to 27,040 terms. Of the 13 NCIt IDs in the curated
+  cBioPortal disease-type map (OmicsMLRepoData
+  `cBioPortalData/maps/cBioPortal_disease_disease_type_map.csv`), the old roots
+  covered 10 and the new ones cover 9 ("Epstein-Barr Virus Early RNA Positive"
+  drops out).
+- `omicsmlprepo_cbio.linkml.yaml` rebuilt: `body_site_enum` carries a `minus`
+  block for the excluded branches.
+
 ## [0.3.0] - 2026-12-01
 
 - `histological_subtype`: `dynamic.enum` roots narrowed from
