@@ -17,7 +17,7 @@
 CANONICAL <- c("col.name", "col.class", "unique", "required", "scope", "unit.of",
                "value.of", "propagate.study.value", "multiplevalues", "delimiter", "separator",
                "description", "corpus.type", "allowedvalues", "static.enum",
-               "dynamic.enum", "dynamic.enum.property")
+               "dynamic.enum", "dynamic.enum.property", "dynamic.enum.exclude")
 
 format_table <- function(path) {
   df <- utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE,

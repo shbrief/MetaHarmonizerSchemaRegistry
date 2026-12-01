@@ -201,8 +201,26 @@ def table_to_linkml_schema(
                 }
                 for root in roots
             ]
+            # dynamic.enum.exclude: branches (term and descendants) removed
+            # from the roots -> LinkML `minus`.
+            ex = row.get("dynamic.enum.exclude")
+            excludes = ([] if _isna(ex) else
+                        [x.strip() for x in str(ex).split("|") if x.strip() not in ("", "NA")])
             enum_name = f"{field_name}_enum"
             enum_def: dict = {"include": includes}
+            if excludes:
+                enum_def["minus"] = [
+                    {
+                        "reachable_from": {
+                            "source_ontology": f"obo:{x.split(':')[0].lower()}",
+                            "source_nodes": [x],
+                            "relationship_types": ["rdfs:subClassOf"],
+                            "is_direct": False,
+                            "include_self": True,
+                        }
+                    }
+                    for x in excludes
+                ]
             if enum_name in enums and "permissible_values" in enums[enum_name]:
                 enum_def["permissible_values"] = enums[enum_name]["permissible_values"]
             enums[enum_name] = enum_def
@@ -212,6 +230,7 @@ def table_to_linkml_schema(
                 + ("direct children" if is_direct else "descendants")
                 + " of: "
                 + ", ".join(roots)
+                + (", excluding the branches of: " + ", ".join(excludes) if excludes else "")
             ]
 
         # Curation-behaviour annotations carried through from the schema table.

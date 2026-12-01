@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 0.3.0
+version: 0.4.0
 last_updated_on: '2026-12-01'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -106,7 +106,8 @@ slots:
     range: body_site_enum
     multivalued: true
     comments:
-    - 'Values should be descendants of: NCIT:C12219'
+    - 'Values should be descendants of: NCIT:C12219, excluding the branches of: NCIT:C21599,
+      NCIT:C34070'
   cancer_type:
     description: A type(s) of cancer (relevant to the sample) which the patient has
       been diagnosed with
@@ -145,7 +146,7 @@ slots:
     range: disease_type_enum
     multivalued: true
     comments:
-    - 'Values should be descendants of: NCIT:C7057, MONDO:0000001'
+    - 'Values should be descendants of: NCIT:C2991, NCIT:C100104, NCIT:C36278, MONDO:0000001'
   histological_subtype:
     description: .nan
     range: histological_subtype_enum
@@ -220,7 +221,7 @@ slots:
     required: true
     multivalued: true
     comments:
-    - 'Values should be descendants of: NCIT:C7057, MONDO:0000001'
+    - 'Values should be descendants of: NCIT:C2991, NCIT:C100104, NCIT:C36278, MONDO:0000001'
   treatment_dose:
     description: A quantity of an agent (such as substance or energy) administered,
       taken, or absorbed at one time. Individual dose amount
@@ -339,6 +340,23 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+    minus:
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C21599
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+        include_self: true
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C34070
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+        include_self: true
   cancer_type_enum:
     include:
     - reachable_from:
@@ -371,7 +389,21 @@ enums:
     - reachable_from:
         source_ontology: obo:ncit
         source_nodes:
-        - NCIT:C7057
+        - NCIT:C2991
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C100104
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C36278
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
@@ -476,7 +508,21 @@ enums:
     - reachable_from:
         source_ontology: obo:ncit
         source_nodes:
-        - NCIT:C7057
+        - NCIT:C2991
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C100104
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C36278
         relationship_types:
         - rdfs:subClassOf
         is_direct: false

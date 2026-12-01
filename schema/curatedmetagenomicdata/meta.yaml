@@ -6,8 +6,8 @@
 # roots narrowed; minor = a field, allowed value or root added, a missing term
 # ID filled in; patch = descriptions and typos that change no value.
 schema: cmd
-version: "0.3.0"
-date: "2026-11-24"
+version: "0.4.0"
+date: "2026-12-01"
 description: "curatedMetagenomicData harmonized metadata"
 tables:
   - cmd_schema.csv

@@ -29,6 +29,9 @@ The conventions (see docs/target_schema.md for the full guide):
 * ``dynamic.enum``: a ``|`` list of upper-case CURIEs, set exactly when the
   field is ``dynamic_enum``. ``dynamic.enum.property`` is ``descendant`` or
   ``children``.
+* ``dynamic.enum.exclude`` (optional column): a ``|`` list of CURIEs whose
+  branches (the term and its descendants) are removed from the roots. Set only
+  with a ``dynamic.enum`` root, each CURIE with one of the roots' prefixes.
 * ``delimiter``: ``;`` or ``<;>`` for multi-valued fields, matching the
   curated data; ``NA`` otherwise.
 * ``separator``: the token between key and value inside each item of a
@@ -73,9 +76,9 @@ CANONICAL = [
     "col.name", "col.class", "unique", "required", "scope", "unit.of",
     "value.of", "propagate.study.value", "multiplevalues", "delimiter", "separator",
     "description", "corpus.type", "allowedvalues", "static.enum",
-    "dynamic.enum", "dynamic.enum.property",
+    "dynamic.enum", "dynamic.enum.property", "dynamic.enum.exclude",
 ]
-OPTIONAL = {"scope", "unit.of", "value.of", "propagate.study.value"}
+OPTIONAL = {"scope", "unit.of", "value.of", "propagate.study.value", "dynamic.enum.exclude"}
 # Old spellings and their replacements.
 RENAMED = {"Separater": "separator", "uniqueness": "unique", "requiredness": "required",
            "dynamic_enum": "dynamic.enum", "dynamic_enum_property": "dynamic.enum.property"}
@@ -309,6 +312,22 @@ def check_row(rep: Report, r: dict, seen: set):
                 rep.err(w, f"dynamic.enum.property {prop!r} must be 'descendant' or 'children'")
         elif not is_na(prop):
             rep.warn(w, f"dynamic.enum.property {prop!r} set without a dynamic.enum root")
+    excl = g("dynamic.enum.exclude")
+    if excl is not None and not is_na(excl):
+        if is_na(de or "NA"):
+            rep.err(w, "dynamic.enum.exclude is set without a dynamic.enum root")
+        else:
+            if ";" in excl:
+                rep.err(w, f"dynamic.enum.exclude {excl!r}: separate CURIEs with '|', not ';'")
+            root_prefixes = {t.strip().split(":")[0] for t in re.split(r"[|;]", de) if ":" in t}
+            roots = {t.strip() for t in re.split(r"[|;]", de) if t.strip()}
+            for ex in [t.strip() for t in re.split(r"[|;]", excl) if t.strip()]:
+                check_curie(rep, w, ex, "excluded branch")
+                if ex in roots:
+                    rep.err(w, f"dynamic.enum.exclude {ex!r} is also a dynamic.enum root")
+                elif ":" in ex and ex.split(":")[0] not in root_prefixes:
+                    rep.err(w, f"dynamic.enum.exclude {ex!r}: prefix matches no root "
+                               f"({', '.join(sorted(root_prefixes))}), so it excludes nothing")
 
     # delimiter
     delim = g("delimiter")
