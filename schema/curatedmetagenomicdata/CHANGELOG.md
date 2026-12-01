@@ -5,7 +5,9 @@ All notable changes to the `cmd` schema. Versions follow
 [docs/target_schema.md](../../docs/target_schema.md#9-versioning). Each version
 is tagged `cmd-v<version>`.
 
-Add new entries under a heading `## [0.3.0] - 2026-11-24
+Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
+
+## [0.3.0] - 2026-11-24
 
 - `westernized`, `antibiotics_current_use`, `disease_response_orr`,
   `disease_response_pfs`, `obgyn_birth_control`, `obgyn_lactating`: the
@@ -17,7 +19,6 @@ Add new entries under a heading `## [0.3.0] - 2026-11-24
   and keep empty slots.
 - `cmd.linkml.yaml` rebuilt: the enums carry `meaning` IDs.
 
-## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
 ## [0.2.0] - 2026-11-24
 
