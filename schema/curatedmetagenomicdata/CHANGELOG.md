@@ -7,6 +7,30 @@ is tagged `cmd-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [0.4.0] - 2026-12-01
+
+- `disease`, `disease_details`, `target_condition`: `dynamic.enum` roots
+  narrowed from `NCIT:C7057|MONDO:0000001` to
+  `NCIT:C2991|NCIT:C100104|NCIT:C36278|MONDO:0000001`. **Breaking:** NCIt
+  values outside the new branches no longer validate.
+  - `NCIT:C7057` (Disease, Disorder or Finding) is `NCIT:C2991` (Disease or
+    Disorder, 22,638 terms in NCIt 26.10d) plus `NCIT:C3367` (Finding, 28,268
+    terms). Most of Finding is CTCAE grades and TNM findings ("Grade 4 Small
+    Bowel Fistula NOS, CTCAE", "Urethral Cancer pTX TNM Finding v7", "1+
+    Result"): about 14,600 terms that are not diseases.
+  - Two Finding branches hold real conditions and are kept: `NCIT:C100104`
+    (Sign or Symptom: Diarrhea, Cough, Fever) and `NCIT:C36278` (Finding by
+    Site or System: Hypertension, Preterm Birth). The NCIt part shrinks from
+    50,833 to 27,040 terms (roots not counted) and its CTCAE/TNM/grade-like terms from 17,107 to
+    2,531.
+  - Of the 94 NCIt IDs in the curated cMD disease map (OmicsMLRepoData
+    `curatedMetagenomicData/maps/cMD_disease_map.csv`), the old roots covered
+    86 and the new ones cover 81. The five that drop out are "Infection
+    Finding", "Ascites, CTCAE", "Hepatic Steatosis", "Gangrene" and
+    "Hypercholesterolemia". The other 8 ("Healthy", "Donor", "Fecal Microbiota
+    Transplantation") were outside both.
+- `cmd.linkml.yaml` rebuilt.
+
 ## [0.3.0] - 2026-11-24
 
 - `westernized`, `antibiotics_current_use`, `disease_response_orr`,
