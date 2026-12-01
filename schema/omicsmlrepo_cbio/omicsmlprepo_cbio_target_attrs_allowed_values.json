@@ -7,6 +7,10 @@
     "Adult",
     "Elderly"
   ],
+  "disease_metastasis": [
+    "Metastatic",
+    "Nonmetastatic"
+  ],
   "sample_type": [
     "Primary Neoplasm",
     "Metastatic Neoplasm",
@@ -26,6 +30,15 @@
     "Non-smoker (finding)",
     "Ex-smoker (finding)",
     "Never smoked tobacco (finding)"
+  ],
+  "treatment_reason": [
+    "First-Line Therapy",
+    "Second-Line Therapy",
+    "Adjuvant Therapy",
+    "Neoadjuvant Therapy",
+    "Induction Therapy",
+    "Consolidation Therapy",
+    "Prior Therapy"
   ],
   "tumor_staging_ajcc": [
     "0",

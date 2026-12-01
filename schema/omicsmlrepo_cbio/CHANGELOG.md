@@ -7,6 +7,45 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [0.6.0] - 2026-12-01
+
+Five fields that the OmicsMLRepo cBioPortal merging schema maps source columns
+to had no allowed values or roots. Each gets one here; no field is added or
+removed. Labels and IDs were checked against NCIt 26.10d. Coverage figures
+count the curated values in OmicsMLRepoData
+`inst/extdata/cBioPortal_curated_metadata_release.csv`; they were a check on
+each choice, not a source of values. **Breaking for validation:** these fields
+previously accepted any value.
+
+- `disease_metastatic_site`: `dynamic_enum`, root `NCIT:C12219` with the same
+  `dynamic.enum.exclude` as `body_site` (`NCIT:C21599|NCIT:C34070`); now
+  multi-valued with delimiter `<;>`, as the curated data already is; description
+  added. Covers 34 of 42 distinct curated values (1,189 of 1,216 rows). The
+  misses are laterality or position words (Left, Right, Upper, Axillary) and
+  terms curated outside anatomy (Skin/Subcutaneous Tissue is a tissue sample,
+  Pleural Effusion a finding, Anterior Chest an FMA ID).
+- `disease_metastasis`: `static_enum` `Metastatic|Nonmetastatic`
+  (`NCIT:C14174|NCIT:C14148`). `NCIT:C27992` (Disease Qualifier, 593 terms) was
+  not used: it sits under `NCIT:C41009` (Qualifier).
+- `treatment_status`: `dynamic_enum`, root `NCIT:C21514` (Temporal Qualifier,
+  1,565 descendants). Covers Prior, Current, Post and Most Recent. The other
+  curated values are scattered across General Qualifier, Activity and a CPTAC
+  question, and no narrower common parent exists.
+- `treatment_reason`: `static_enum` of seven therapy-intent concepts:
+  First-Line Therapy, Second-Line Therapy, Adjuvant Therapy, Neoadjuvant
+  Therapy, Induction Therapy, Consolidation Therapy and Prior Therapy
+  (`NCIT:C45792|NCIT:C54350|NCIT:C15675|NCIT:C15665|NCIT:C158876|NCIT:C15679|NCIT:C16124`).
+  A closed list rather than a root because every NCIt therapy-intent concept
+  lies under `treatment_type`'s root `NCIT:C25218`, so any root here would be
+  a subset of `treatment_type`'s vocabulary.
+- `location`: `dynamic_enum`, roots `NCIT:C87194|NCIT:C25632|NCIT:C25160`
+  (State, Province, City; 138 descendants). Covers 14 of 20 distinct curated
+  values (111 of 153 rows); the rest are curated with GAZ IDs. `NCIT:C16632`
+  (Geographic Area) was not used: it contains `country`'s whole vocabulary
+  (`NCIT:C25464`) and 3,236 US counties.
+- `omicsmlprepo_cbio.linkml.yaml` and
+  `omicsmlprepo_cbio_target_attrs_allowed_values.json` rebuilt.
+
 ## [0.5.0] - 2026-12-01
 
 - `specimen_type`: roots `NCIT:C19157|NCIT:C12219` kept, with the same
