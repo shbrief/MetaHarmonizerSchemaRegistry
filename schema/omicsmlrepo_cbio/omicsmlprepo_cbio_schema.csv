@@ -14,7 +14,7 @@
 "disease_metastatic_site","character","non-unique","optional",NA,NA,NA,NA,NA,NA,NA,NA,NA
 "disease_metastasis","character","non-unique","optional",FALSE,NA,NA,"Indicates if the sample is derived from a metastatic lesion",NA,NA,NA,NA,NA
 "disease_type","character","non-unique","optional",TRUE,"<;>",NA,"Any abnormal condition of the body or mind that causes discomfort, dysfunction, or distress to the person affected or those in contact with the person. The disease(s) (relevant to the sample) which the patient has been diagnosed with",NA,NA,NA,"NCIT:C7057|MONDO:0000001","descendant"
-"histological_subtype","character","non-unique","optional",NA,NA,NA,NA,"dynamic_enum",NA,NA,"NCIT:C41009|NCIT:C7057|NCIT:C21599","descendant"
+"histological_subtype","character","non-unique","optional",NA,NA,NA,NA,"dynamic_enum",NA,NA,"NCIT:C28099","descendant"
 "location","character","non-unique","optional",FALSE,NA,NA,"Location (more specific than 'country') where subject lives and/or data was collected",NA,NA,NA,NA,NA
 "molecular_subtype","character","non-unique","optional",NA,NA,NA,NA,"dynamic_enum",NA,NA,"NCIT:C2950|NCIT:C97926|NCIT:C3367|NCIT:C16612","descendant"
 "oncotree_code","character","non-unique","optional",FALSE,NA,NA,"A unique identifier assigned to a specific cancer type within the open-source OncoTree classification system.",NA,NA,NA,NA,NA

@@ -1,7 +1,7 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 0.2.0
-last_updated_on: '2026-11-24'
+version: 0.3.0
+last_updated_on: '2026-12-01'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -150,7 +150,7 @@ slots:
     description: .nan
     range: histological_subtype_enum
     comments:
-    - 'Values should be descendants of: NCIT:C41009, NCIT:C7057, NCIT:C21599'
+    - 'Values should be descendants of: NCIT:C28099'
   location:
     description: Location (more specific than 'country') where subject lives and/or
       data was collected
@@ -387,21 +387,7 @@ enums:
     - reachable_from:
         source_ontology: obo:ncit
         source_nodes:
-        - NCIT:C41009
-        relationship_types:
-        - rdfs:subClassOf
-        is_direct: false
-    - reachable_from:
-        source_ontology: obo:ncit
-        source_nodes:
-        - NCIT:C7057
-        relationship_types:
-        - rdfs:subClassOf
-        is_direct: false
-    - reachable_from:
-        source_ontology: obo:ncit
-        source_nodes:
-        - NCIT:C21599
+        - NCIT:C28099
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
