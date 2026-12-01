@@ -7,6 +7,28 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [0.5.0] - 2026-12-01
+
+- `specimen_type`: roots `NCIT:C19157|NCIT:C12219` kept, with the same
+  `dynamic.enum.exclude` as `body_site` (`NCIT:C21599|NCIT:C34070`,
+  Microanatomic Structure and Cell Part). The value list shrinks from 8,226 to
+  5,015 terms in NCIt 26.10d and loses all 2,067 genomic coordinates and
+  cytobands. **Breaking.** All 11 of the 19 curated NCIt IDs that the old
+  roots covered (OmicsMLRepoData
+  `cBioPortalData/maps/cBioPortal_disease_specimen_type_map.csv`) are still
+  covered.
+- `molecular_subtype`: root `NCIT:C3367` (Finding) replaced by `NCIT:C77140`
+  (Clinical Test Result); `NCIT:C2950`, `NCIT:C97926` and `NCIT:C16612` stay.
+  **Breaking.** Finding is mostly CTCAE grades and TNM findings: the value list
+  shrinks from 46,422 to 22,386 terms and its CTCAE/TNM/grade-like terms from
+  14,588 to 7. Of the 51 NCIt IDs on "Molecular" rows of the curated subtype
+  map (`cBioPortalData/maps/cBioPortal_disease_cancer_subtype_map.csv`), the
+  old roots covered 42 and the new ones cover the same 42: the 14 reached only
+  through Finding (receptor status such as "Estrogen Receptor Positive",
+  "HER2/Neu Negative", "Microsatellite Stable", "Philadelphia Chromosome
+  Positive", "Human Papillomavirus Positive") are all under C77140.
+- `omicsmlprepo_cbio.linkml.yaml` rebuilt.
+
 ## [0.4.0] - 2026-12-01
 
 - New optional column `dynamic.enum.exclude`: a `|` list of CURIEs whose
