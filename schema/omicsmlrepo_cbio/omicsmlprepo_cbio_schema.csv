@@ -11,11 +11,11 @@
 "cancer_type_detailed","character","non-unique","optional",TRUE,"<;>",NA,"Detailed information which elaborates on the corresponding curated_cancer_type value","dynamic_enum",NA,NA,"NCIT:C3262","descendant",NA
 "country","character","non-unique","optional",FALSE,NA,NA,"Country where subject lives and/or data was collected","dynamic_enum",NA,NA,"NCIT:C25464","descendant",NA
 "curation_id","character","unique","required",FALSE,NA,NA,"Unique identifier","any",NA,NA,NA,NA,NA
-"disease_metastatic_site","character","non-unique","optional",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-"disease_metastasis","character","non-unique","optional",FALSE,NA,NA,"Indicates if the sample is derived from a metastatic lesion",NA,NA,NA,NA,NA,NA
+"disease_metastatic_site","character","non-unique","optional",TRUE,"<;>",NA,"Anatomical site(s) of metastasis","dynamic_enum",NA,NA,"NCIT:C12219","descendant","NCIT:C21599|NCIT:C34070"
+"disease_metastasis","character","non-unique","optional",FALSE,NA,NA,"Indicates if the sample is derived from a metastatic lesion","static_enum","Metastatic|Nonmetastatic","NCIT:C14174|NCIT:C14148",NA,NA,NA
 "disease_type","character","non-unique","optional",TRUE,"<;>",NA,"Any abnormal condition of the body or mind that causes discomfort, dysfunction, or distress to the person affected or those in contact with the person. The disease(s) (relevant to the sample) which the patient has been diagnosed with",NA,NA,NA,"NCIT:C2991|NCIT:C100104|NCIT:C36278|MONDO:0000001","descendant",NA
 "histological_subtype","character","non-unique","optional",NA,NA,NA,NA,"dynamic_enum",NA,NA,"NCIT:C28099","descendant",NA
-"location","character","non-unique","optional",FALSE,NA,NA,"Location (more specific than 'country') where subject lives and/or data was collected",NA,NA,NA,NA,NA,NA
+"location","character","non-unique","optional",FALSE,NA,NA,"Location (more specific than 'country') where subject lives and/or data was collected","dynamic_enum",NA,NA,"NCIT:C87194|NCIT:C25632|NCIT:C25160","descendant",NA
 "molecular_subtype","character","non-unique","optional",NA,NA,NA,NA,"dynamic_enum",NA,NA,"NCIT:C2950|NCIT:C97926|NCIT:C77140|NCIT:C16612","descendant",NA
 "oncotree_code","character","non-unique","optional",FALSE,NA,NA,"A unique identifier assigned to a specific cancer type within the open-source OncoTree classification system.",NA,NA,NA,NA,NA,NA
 "patientId","character","non-unique","required",FALSE,NA,NA,"Subject identifier",NA,NA,NA,NA,NA,NA
@@ -36,9 +36,9 @@
 "treatment_name","character","non-unique","optional",TRUE,"<;>",NA,"The literal identifier of a therapy. Specific name of drug/medication/treatment/surgical procedure","dynamic_enum",NA,NA,"NCIT:C1909|NCIT:C25218","descendant",NA
 "treatment_notes","character","non-unique","optional",TRUE,"<;>",NA,"miscellaneous treatment information that does not fit into the other categories",NA,NA,NA,NA,NA,NA
 "treatment_number","numeric","non-unique","optional",TRUE,"<;>",NA,"number of times individual treatment was administered; can be number of doses/cycles/lines",NA,NA,NA,NA,NA,NA
-"treatment_reason","character","non-unique","optional",TRUE,"<;>",NA,"stated purpose/goal of treatment; can be a specific treatment phase",NA,NA,NA,NA,NA,NA
+"treatment_reason","character","non-unique","optional",TRUE,"<;>",NA,"stated purpose/goal of treatment; can be a specific treatment phase","static_enum","First-Line Therapy|Second-Line Therapy|Adjuvant Therapy|Neoadjuvant Therapy|Induction Therapy|Consolidation Therapy|Prior Therapy","NCIT:C45792|NCIT:C54350|NCIT:C15675|NCIT:C15665|NCIT:C158876|NCIT:C15679|NCIT:C16124",NA,NA,NA
 "treatment_start","character","non-unique","optional",TRUE,"<;>",NA,"Treatment start date/time",NA,NA,NA,NA,NA,NA
-"treatment_status","character","non-unique","optional",TRUE,"<;>",NA,"Information on treatment modifications or scheduling with respect to other treatments",NA,NA,NA,NA,NA,NA
+"treatment_status","character","non-unique","optional",TRUE,"<;>",NA,"Information on treatment modifications or scheduling with respect to other treatments","dynamic_enum",NA,NA,"NCIT:C21514","descendant",NA
 "treatment_type","character","non-unique","optional",TRUE,"<;>",NA,"Broad treatment category","dynamic_enum",NA,NA,"NCIT:C1909|NCIT:C25218","descendant",NA
 "tumor_staging_ajcc","character","non-unique","optional",FALSE,NA,NA,"American Joint Committee on Cancer (tumor staging) (SNOMED:258236004). A system to describe the amount and spread of cancer in a patient's body","static_enum","0|I|II|III|IV|III/IV","NCIT:C28051|NCIT:C27966|NCIT:C28054|NCIT:C27970|NCIT:C27971|",NA,NA,NA
 "tumor_staging_tnm","character","non-unique","optional",FALSE,NA,NA,"Tumor-node-metastasis (TNM) tumor staging system (tumor staging) (SNOMED:254293002).A system to describe the amount and spread of cancer in a patient's body","regexp","T[X1-4]N[X0-3]M[X0-1]|pTis|Tis",NA,NA,NA,NA

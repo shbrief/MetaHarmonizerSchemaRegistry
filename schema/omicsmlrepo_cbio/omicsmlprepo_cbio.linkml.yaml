@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 0.5.0
+version: 0.6.0
 last_updated_on: '2026-12-01'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -133,11 +133,15 @@ slots:
     required: true
     identifier: true
   disease_metastatic_site:
-    description: .nan
-    range: string
+    description: Anatomical site(s) of metastasis
+    range: disease_metastatic_site_enum
+    multivalued: true
+    comments:
+    - 'Values should be descendants of: NCIT:C12219, excluding the branches of: NCIT:C21599,
+      NCIT:C34070'
   disease_metastasis:
     description: Indicates if the sample is derived from a metastatic lesion
-    range: string
+    range: disease_metastasis_enum
   disease_type:
     description: Any abnormal condition of the body or mind that causes discomfort,
       dysfunction, or distress to the person affected or those in contact with the
@@ -155,7 +159,9 @@ slots:
   location:
     description: Location (more specific than 'country') where subject lives and/or
       data was collected
-    range: string
+    range: location_enum
+    comments:
+    - 'Values should be descendants of: NCIT:C87194, NCIT:C25632, NCIT:C25160'
   molecular_subtype:
     description: .nan
     range: molecular_subtype_enum
@@ -268,7 +274,7 @@ slots:
     multivalued: true
   treatment_reason:
     description: stated purpose/goal of treatment; can be a specific treatment phase
-    range: string
+    range: treatment_reason_enum
     multivalued: true
   treatment_start:
     description: Treatment start date/time
@@ -277,8 +283,10 @@ slots:
   treatment_status:
     description: Information on treatment modifications or scheduling with respect
       to other treatments
-    range: string
+    range: treatment_status_enum
     multivalued: true
+    comments:
+    - 'Values should be descendants of: NCIT:C21514'
   treatment_type:
     description: Broad treatment category
     range: treatment_type_enum
@@ -385,6 +393,38 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+  disease_metastatic_site_enum:
+    include:
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C12219
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    minus:
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C21599
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+        include_self: true
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C34070
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+        include_self: true
+  disease_metastasis_enum:
+    permissible_values:
+      Metastatic:
+        meaning: NCIT:C14174
+      Nonmetastatic:
+        meaning: NCIT:C14148
   disease_type_enum:
     include:
     - reachable_from:
@@ -421,6 +461,29 @@ enums:
         source_ontology: obo:ncit
         source_nodes:
         - NCIT:C28099
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+  location_enum:
+    include:
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C87194
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C25632
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C25160
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
@@ -564,6 +627,31 @@ enums:
         source_ontology: obo:ncit
         source_nodes:
         - NCIT:C25218
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+  treatment_reason_enum:
+    permissible_values:
+      First-Line Therapy:
+        meaning: NCIT:C45792
+      Second-Line Therapy:
+        meaning: NCIT:C54350
+      Adjuvant Therapy:
+        meaning: NCIT:C15675
+      Neoadjuvant Therapy:
+        meaning: NCIT:C15665
+      Induction Therapy:
+        meaning: NCIT:C158876
+      Consolidation Therapy:
+        meaning: NCIT:C15679
+      Prior Therapy:
+        meaning: NCIT:C16124
+  treatment_status_enum:
+    include:
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C21514
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
