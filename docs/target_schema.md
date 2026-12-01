@@ -57,10 +57,12 @@ source values are copied into the output without ontology mapping.
   ```
   col.name, col.class, unique, required, scope, unit.of, value.of,
   propagate.study.value, multiplevalues, delimiter, separator, description,
-  corpus.type, allowedvalues, static.enum, dynamic.enum, dynamic.enum.property
+  corpus.type, allowedvalues, static.enum, dynamic.enum, dynamic.enum.property,
+  dynamic.enum.exclude
   ```
 
-  `scope`, `unit.of`, `value.of` and `propagate.study.value` are optional. `Rscript scripts/format_schema.R` puts the
+  `scope`, `unit.of`, `value.of`, `propagate.study.value` and
+  `dynamic.enum.exclude` are optional. `Rscript scripts/format_schema.R` puts the
   columns in this order for you. Header names must match exactly:
   `dynamic_enum` or `Separater` are not recognized, and an unrecognized column
   is ignored.
@@ -112,6 +114,7 @@ export and curators rely on them.
 | `static.enum` | Yes, when `corpus.type` includes `static_enum` | One CURIE per label, same order |
 | `dynamic.enum` | **Yes** | `\|` list of root CURIEs (see [§4](#4-ontology-backed-fields-dynamicenum)) |
 | `dynamic.enum.property` | Yes | `descendant` (default) or `children`; applies to all roots |
+| `dynamic.enum.exclude` | No | Optional; `\|` list of CURIEs whose branches are removed from the roots (see [§4](#4-ontology-backed-fields-dynamicenum)) |
 
 ### `corpus.type`
 
@@ -173,9 +176,20 @@ body sites, treatments, countries, ancestry, and so on.
    - `children`: only direct children, for fields that hold top-level
      categories. For example, `ancestry` uses the children of `HANCESTRO:0004`,
      while `ancestry_details` uses the descendants.
-5. **Leave `dynamic.enum` as `NA` for numeric, ID, date and free-text fields.**
+5. **Cut unwanted branches with `dynamic.enum.exclude`** (optional column).
+   It is a `|` list of CURIEs; each one is removed from the corpus together
+   with all its descendants. Use it when the right root also contains a large
+   branch that is not a valid value. For example, `body_site` in
+   `omicsmlrepo_cbio` keeps `NCIT:C12219` (Anatomic Structure, System, or
+   Substance) but excludes `NCIT:C21599|NCIT:C34070` (Microanatomic Structure,
+   Cell Part), which hold genomic coordinates, cytobands and cells. Each
+   excluded CURIE must use the prefix of one of the field's roots and must not
+   be a root itself. In LinkML it becomes the enum's `minus` block.
+   MetaHarmonizer's corpus builder does not read this column yet; until it
+   does, corpora built from the table still include the excluded branches.
+6. **Leave `dynamic.enum` as `NA` for numeric, ID, date and free-text fields.**
    A root on a numeric field only builds a pointless corpus.
-6. **Set `corpus.type` to `dynamic_enum`** (or `dynamic_enum|static_enum` when
+7. **Set `corpus.type` to `dynamic_enum`** (or `dynamic_enum|static_enum` when
    the field also has labels).
 
 **Choosing good roots**
