@@ -6,8 +6,8 @@
 # roots narrowed; minor = a field, allowed value or root added, a missing term
 # ID filled in; patch = descriptions and typos that change no value.
 schema: omicsmlrepo_cbio
-version: "0.5.0"
-date: "2026-12-01"
+version: "0.6.0"
+date: "2026-12-14"
 description: "cBioPortal harmonized metadata (OmicsMLRepo data dictionary)"
 tables:
   - omicsmlprepo_cbio_schema.csv
@@ -23,4 +23,5 @@ ontologies:       # OLS4 version of each ontology the table cites, when `version
   HANCESTRO: "2025-10-14"
   MONDO: "2026-11-03"
   NCIT: "26.02d"
+  OGMS: "2021-08-19"
   SNOMED: "2026-10-21"

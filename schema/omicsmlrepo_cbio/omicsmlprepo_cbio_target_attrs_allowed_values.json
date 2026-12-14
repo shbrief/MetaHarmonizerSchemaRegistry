@@ -15,7 +15,12 @@
     "Benign Neoplasm",
     "Locally Recurrent Disease",
     "Clinical Relapse",
-    "Distant Metastasis"
+    "Distant Metastasis",
+    "First Relapse",
+    "Fourth Relapse",
+    "Localized Neoplasm",
+    "Metastatic Malignant Neoplasm",
+    "relapse"
   ],
   "sex": [
     "Female",

@@ -1,7 +1,7 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 0.5.0
-last_updated_on: '2026-12-01'
+version: 0.6.0
+last_updated_on: '2026-12-14'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -106,22 +106,22 @@ slots:
     range: body_site_enum
     multivalued: true
     comments:
-    - 'Values should be descendants of: NCIT:C12219, excluding the branches of: NCIT:C21599,
-      NCIT:C34070'
+    - 'Values should be descendants of: NCIT:C12219, NCIT:C13442, NCIT:C73706, excluding
+      the branches of: NCIT:C21599, NCIT:C34070'
   cancer_type:
     description: A type(s) of cancer (relevant to the sample) which the patient has
       been diagnosed with
     range: cancer_type_enum
     multivalued: true
     comments:
-    - 'Values should be descendants of: NCIT:C3262'
+    - 'Values should be descendants of: NCIT:C3262, MONDO:0005070'
   cancer_type_detailed:
     description: Detailed information which elaborates on the corresponding curated_cancer_type
       value
     range: cancer_type_detailed_enum
     multivalued: true
     comments:
-    - 'Values should be descendants of: NCIT:C3262'
+    - 'Values should be descendants of: NCIT:C3262, MONDO:0005070'
   country:
     description: Country where subject lives and/or data was collected
     range: country_enum
@@ -133,8 +133,12 @@ slots:
     required: true
     identifier: true
   disease_metastatic_site:
-    description: .nan
-    range: string
+    description: Anatomical site(s) to which the cancer has metastasized.
+    range: disease_metastatic_site_enum
+    multivalued: true
+    comments:
+    - 'Values should be descendants of: NCIT:C12219, NCIT:C13442, NCIT:C73706, excluding
+      the branches of: NCIT:C21599, NCIT:C34070'
   disease_metastasis:
     description: Indicates if the sample is derived from a metastatic lesion
     range: string
@@ -341,6 +345,20 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C13442
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C73706
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
     minus:
     - reachable_from:
         source_ontology: obo:ncit
@@ -367,12 +385,26 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+    - reachable_from:
+        source_ontology: obo:mondo
+        source_nodes:
+        - MONDO:0005070
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
   cancer_type_detailed_enum:
     include:
     - reachable_from:
         source_ontology: obo:ncit
         source_nodes:
         - NCIT:C3262
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:mondo
+        source_nodes:
+        - MONDO:0005070
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
@@ -385,6 +417,46 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+  disease_metastatic_site_enum:
+    include:
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C12219
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C13442
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C73706
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    minus:
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C21599
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+        include_self: true
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C34070
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+        include_self: true
   disease_type_enum:
     include:
     - reachable_from:
@@ -472,6 +544,16 @@ enums:
         meaning: NCIT:C191345
       Distant Metastasis:
         meaning: NCIT:C18206
+      First Relapse:
+        meaning: NCIT:C123399
+      Fourth Relapse:
+        meaning: NCIT:C168815
+      Localized Neoplasm:
+        meaning: NCIT:C36037
+      Metastatic Malignant Neoplasm:
+        meaning: NCIT:C36263
+      relapse:
+        meaning: OGMS:0000105
   sex_enum:
     permissible_values:
       Female:

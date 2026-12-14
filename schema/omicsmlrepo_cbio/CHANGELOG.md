@@ -7,6 +7,40 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [0.6.0] - 2026-12-14
+
+Root and allowed-value additions driven by a coverage audit of the schema
+against the curated gold maps in `OmicsMLRepoData/cBioPortalData/maps`
+(2,668 unique field-term checks via OLS4).
+
+- `body_site`: roots `NCIT:C13442` (Anatomy Qualifier) and `NCIT:C73706`
+  (Spatial Qualifier) added alongside `NCIT:C12219`; the 0.4.0 exclude
+  (`NCIT:C21599|NCIT:C34070`) is kept and does not intersect the new roots.
+  Covers the laterality/position terms the curated body-site map carries
+  ("Left", "Right", "Anterior", "Axillary", ...): 73 of the 111 curated IDs
+  that 0.4.0 noted as "qualifiers and findings outside any anatomy root" are
+  under the two new roots.
+- `disease_metastatic_site`: typed as `dynamic_enum`, mirroring `body_site`
+  (roots `NCIT:C12219|NCIT:C13442|NCIT:C73706`, exclude
+  `NCIT:C21599|NCIT:C34070`, delimiter `<;>`). It was previously untyped.
+  Covers 39 of the 42 curated IDs in
+  `cBioPortalData/maps/cBioPortal_disease_metastatic_site_map.csv`.
+- `cancer_type`, `cancer_type_detailed`: root `MONDO:0005070` (neoplasm)
+  added alongside `NCIT:C3262`, for the 9 curated MONDO terms in the gold
+  maps (e.g. upper aerodigestive tract neoplasm, skin appendage carcinoma).
+  Narrower than the `MONDO:0000001` root of `disease_type`/`target_condition`:
+  only MONDO's neoplasm branch is admitted.
+- `sample_type`: five allowed values from the curated specimen maps added:
+  `First Relapse|Fourth Relapse|Localized Neoplasm|Metastatic Malignant Neoplasm|relapse`
+  (`NCIT:C123399|NCIT:C168815|NCIT:C36037|NCIT:C36263|OGMS:0000105`),
+  covering all 13 curated sample-type IDs. OGMS added to the cited
+  ontologies.
+- `omicsmlprepo_cbio.linkml.yaml` rebuilt.
+
+Remaining gold-map misses are gold-side: 37 obsolete NCIT/MONDO terms and
+42 foreign-ontology terms (FMA, CLO, HP, bare SNOMED codes) that need
+re-curation in OmicsMLRepoData.
+
 ## [0.5.0] - 2026-12-01
 
 - `specimen_type`: roots `NCIT:C19157|NCIT:C12219` kept, with the same
