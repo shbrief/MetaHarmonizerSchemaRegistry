@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 1.0.0
+version: 1.1.0
 last_updated_on: '2026-12-15'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -461,6 +461,9 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+    permissible_values:
+      None or Not Applicable:
+        meaning: NCIT:C18902
   molecular_subtype_enum:
     include:
     - reachable_from:

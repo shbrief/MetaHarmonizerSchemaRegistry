@@ -7,6 +7,14 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [1.1.0] - 2026-12-15
+
+- `metastatic_site`: corpus type widened from `dynamic_enum` to
+  `dynamic_enum|static_enum`, adding the static allowed value
+  `None or Not Applicable` (`NCIT:C18902`) for records that explicitly state
+  no metastatic site exists or the question does not apply. The dynamic
+  anatomy roots and excludes are unchanged.
+
 ## [1.0.0] - 2026-12-15
 
 **Breaking.** One field removed, one renamed.
