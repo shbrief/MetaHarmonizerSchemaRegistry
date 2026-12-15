@@ -7,6 +7,14 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [1.1.1] - 2026-12-15
+
+- LinkML artifact rebuilt to restore the `dynamic.enum.exclude` -> `minus`
+  emission (and the "excluding the branches of" slot comments) for
+  `body_site`, `metastatic_site` and `specimen_type`, which
+  `build_schema_artifacts.py` had lost in an uncommitted rework. The schema
+  table itself is unchanged; the excludes were always declared there.
+
 ## [1.1.0] - 2026-12-15
 
 - `metastatic_site`: corpus type widened from `dynamic_enum` to

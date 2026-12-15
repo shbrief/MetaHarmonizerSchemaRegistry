@@ -27,9 +27,15 @@
 #       --prefix cbioportal \
 #       [--model claude-haiku-4-5-20251001] \
 #       [--no-alias]        # skip the LLM step (no API key / offline)
+#       [--release-data cBioPortal_curated_metadata_release.csv [--top-n 50]]
 #
 # The alias step reads ANTHROPIC_API_KEY from the environment. Without it (or
 # with --no-alias) the first three artifacts are still produced.
+#
+# --release-data regenerates <prefix>_value_examples.json (next to --input):
+# the top-N curated values of each dynamic_enum field. Every build merges that
+# committed file into the value dict (artifact 3), so a build without
+# --release-data (CI included) reproduces it.
 # =============================================================================
 from __future__ import annotations
 
@@ -159,10 +165,11 @@ def table_to_linkml_schema(
         if not _isna(allowed):
             allowed = str(allowed)
             # Same discrimination the R function uses: regex metacharacters ->
-            # pattern; a bare pipe-list -> enum.
+            # pattern; a bare pipe-list -> enum. An enum corpus.type also forces
+            # the enum branch, so a single-value static list (no pipe) is kept.
             if re.search(r"^\^|\$$|\[|\]|\{|\}|\+", allowed):
                 slot_def["pattern"] = allowed
-            elif "|" in allowed:
+            elif "|" in allowed or _is_enum_corpus_type(row.get("corpus.type")):
                 enum_name = f"{field_name}_enum"
                 slot_def["range"] = enum_name
                 vals = [v.strip() for v in allowed.split("|")]
@@ -338,19 +345,88 @@ def write_target_attrs(df: pd.DataFrame, outdir: Path, prefix: str) -> pd.DataFr
 # --------------------------------------------------------------------------- #
 # 3. allowed-values JSON (SchemaMapper value dict)
 # --------------------------------------------------------------------------- #
-def write_allowed_values(df: pd.DataFrame, outdir: Path, prefix: str) -> Path:
-    out = outdir / f"{prefix}_target_attrs_allowed_values.json"
+def _is_dynamic_corpus_type(ct) -> bool:
+    if _isna(ct):
+        return False
+    return any(tok.strip() == "dynamic_enum" for tok in str(ct).split("|"))
+
+
+def examples_path(schema_dir: Path, prefix: str) -> Path:
+    """``<prefix>_value_examples.json``: committed next to the schema table."""
+    return schema_dir / f"{prefix}_value_examples.json"
+
+
+def write_value_examples(df: pd.DataFrame, release_data: str, path: Path,
+                         top_n: int) -> Path:
+    """Most frequent curated values of each ``dynamic_enum`` field.
+
+    An ontology-backed field has no ``allowedvalues``, so without these it
+    contributes nothing to the SchemaMapper value dict. Values come from the
+    curated release table: multi-valued cells are split on the field's
+    ``delimiter``, ``NA`` items are dropped, and ties are broken by the value
+    itself so the output is reproducible. The file is committed, so a normal
+    build (and CI) does not need the release table.
+    """
+    data = pd.read_csv(release_data, dtype=str, keep_default_na=False,
+                       na_values=["", "NA"])
     values: dict[str, list[str]] = {}
     for _, row in df.iterrows():
+        field = row["col.name"]
+        if not _is_dynamic_corpus_type(row.get("corpus.type")) or field not in data:
+            continue
+        delim = row.get("delimiter")
+        split = _truthy(row.get("multiplevalues")) and not _isna(delim)
+        counts: dict[str, int] = {}
+        for cell in data[field].dropna():
+            for v in (cell.split(str(delim)) if split else [cell]):
+                v = v.strip()
+                if v and v != "NA":
+                    counts[v] = counts.get(v, 0) + 1
+        if counts:
+            ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+            values[field] = [v for v, _ in ranked[:top_n]]
+    payload = {"source": Path(release_data).name, "top_n": top_n, "values": values}
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2, ensure_ascii=False)
+        fh.write("\n")
+    print(f"      Value examples        -> {path} ({len(values)} dynamic_enum fields, "
+          f"top {top_n} from {Path(release_data).name})", file=sys.stderr)
+    return path
+
+
+def read_value_examples(path: Path) -> dict[str, list[str]]:
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh).get("values", {})
+
+
+def write_allowed_values(df: pd.DataFrame, outdir: Path, prefix: str,
+                         examples: dict[str, list[str]] | None = None) -> Path:
+    """Value dict: each enum field's labels, then, for a ``dynamic_enum``
+    field, its curated value examples (``write_value_examples``)."""
+    out = outdir / f"{prefix}_target_attrs_allowed_values.json"
+    examples = examples or {}
+    values: dict[str, list[str]] = {}
+    n_examples = 0
+    for _, row in df.iterrows():
+        field = row["col.name"]
         ct = row.get("corpus.type")
         av = row.get("allowedvalues")
+        vals: list[str] = []
         if _is_enum_corpus_type(ct) and not _isna(av):
-            values[row["col.name"]] = [v.strip() for v in str(av).split("|")]
+            vals = [v.strip() for v in str(av).split("|")]
+        if _is_dynamic_corpus_type(ct) and examples.get(field):
+            n_examples += 1
+            vals += [v for v in examples[field] if v not in vals]
+        if vals:
+            values[field] = vals
     with open(out, "w") as fh:
         json.dump(values, fh, indent=2, ensure_ascii=False)
         fh.write("\n")
     print(
-        f"[3/4] Allowed values JSON   -> {out} ({len(values)} enum fields)",
+        f"[3/4] Allowed values JSON   -> {out} ({len(values)} fields, "
+        f"{n_examples} with curated examples)",
         file=sys.stderr,
     )
     return out
@@ -424,6 +500,12 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--schema-domain", default="cancer_genomics")
     p.add_argument("--no-alias", action="store_true",
                    help="Skip the LLM alias step (offline / no API key).")
+    p.add_argument("--release-data", default=None,
+                   help="Curated release table (CSV). Regenerates "
+                        "<prefix>_value_examples.json next to --input from it "
+                        "before building.")
+    p.add_argument("--top-n", type=int, default=50,
+                   help="Curated values kept per dynamic_enum field (default 50).")
     return p.parse_args(argv)
 
 
@@ -439,9 +521,13 @@ def main(argv=None) -> int:
     if meta:
         print(f"Schema version: {meta.get('version')} ({meta.get('date')})", file=sys.stderr)
 
+    ex_path = examples_path(Path(args.input).parent, prefix)
+    if args.release_data:
+        write_value_examples(df, args.release_data, ex_path, args.top_n)
+
     write_linkml(df, outdir, prefix, meta)
     ta = write_target_attrs(df, outdir, prefix)
-    write_allowed_values(df, outdir, prefix)
+    write_allowed_values(df, outdir, prefix, read_value_examples(ex_path))
     if args.no_alias:
         print("[4/4] Alias dict            -> SKIPPED (--no-alias).", file=sys.stderr)
     else:
