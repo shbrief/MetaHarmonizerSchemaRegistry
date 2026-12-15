@@ -7,6 +7,58 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [1.0.0] - 2026-12-15
+
+**Breaking.** One field removed, one renamed.
+
+- `disease_metastasis` removed. Its curated value map
+  (`OmicsMLRepoData/cBioPortalData/maps/cBioPortal_disease_metastasis_map.csv`)
+  collapses 68 of 70 original values to the single constant
+  `Metastatic (NCIT:C14174)`, so the field carried no real information; its
+  semantics are already covered by `sample_type` (sample-level metastatic
+  status, e.g. `Metastatic Neoplasm`, `Distant Metastasis`) and
+  `metastatic_site` (location). It is never a sole answer in the schema-mapper
+  gold standard, so no gold query loses its last correct answer. Its 19
+  aliases (`HAS_METASTASIS`, `MET_STATUS`, `METASTASIS_STATUS`,
+  `DISTANT_METASTASIS_INDICATOR`, ...) are rerouted to `sample_type` in the
+  alias dict so those source columns keep a landing spot.
+- `disease_metastatic_site` renamed to `metastatic_site`, dropping the
+  legacy `disease_` curation-grouping prefix no sibling field carries.
+  Typing is unchanged (dynamic_enum, roots
+  `NCIT:C12219|NCIT:C13442|NCIT:C73706`, exclude `NCIT:C21599|NCIT:C34070`,
+  delimiter `<;>`). Alias rows and the `_value_examples.json` key follow the
+  rename.
+- `sample_type`: description fixed. It was a copy-paste duplicate of the
+  removed `disease_metastasis` ("Indicates if the sample is derived from a
+  metastatic lesion"), wrong for an enum that also carries primary, recurrent,
+  localized and benign values; now "Neoplastic status of the sample with
+  respect to the disease course: primary, metastatic, recurrent/relapse,
+  localized, or benign". Values and term IDs unchanged.
+- `ancestry`: corpus type widened from `dynamic_enum` to
+  `dynamic_enum|static_enum`, adding the static allowed values
+  `Not Otherwise Specified` (`NCIT:C19594`) and `Response Declined`
+  (`NCIT:C51024`) for records where ancestry was not specified or the
+  subject declined to answer. Neither sits under the dynamic root
+  `HANCESTRO:0004` (children), so they cannot be reached dynamically.
+  Root and property are unchanged.
+- Artifacts rebuilt (43 target fields, down from 44).
+
+Downstream files still on the old names (update separately):
+`MetaHarmonizer_Test_Data` gold standard — including the
+`METASTATIC_SITE -> body_site` gold row that should now accept
+`metastatic_site` — and curated dicts; `OmicsMLRepoData`
+`curated_disease_metastasis.csv` and maps; `OmicsMLRepoR`
+`cBioPortal_data_dictionary.csv`.
+
+## [0.7.0] - 2026-12-15
+
+- `specimen_type`: corpus type widened from `dynamic_enum` to
+  `dynamic_enum|static_enum`, adding the static allowed value
+  `Patient Derived Xenograft` (`NCIT:C122936`). PDX sits under NCIt
+  Experimental Model (`NCIT:C17456`), not under the dynamic roots
+  `NCIT:C19157` (Specimen) / `NCIT:C12219` (Anatomic Structure), so it
+  cannot be reached dynamically. Roots and excludes are unchanged.
+
 ## [0.6.0] - 2026-12-14
 
 Root and allowed-value additions driven by a coverage audit of the schema
