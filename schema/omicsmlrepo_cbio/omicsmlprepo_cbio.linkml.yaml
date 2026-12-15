@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 1.2.0
+version: 2.0.0
 last_updated_on: '2026-12-15'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -561,18 +561,10 @@ enums:
         meaning: NCIT:C3677
       Locally Recurrent Disease:
         meaning: NCIT:C176551
-      Clinical Relapse:
-        meaning: NCIT:C191345
       Distant Metastasis:
         meaning: NCIT:C18206
-      First Relapse:
-        meaning: NCIT:C123399
-      Fourth Relapse:
-        meaning: NCIT:C168815
       Localized Neoplasm:
         meaning: NCIT:C36037
-      Metastatic Malignant Neoplasm:
-        meaning: NCIT:C36263
       relapse:
         meaning: OGMS:0000105
   sex_enum:

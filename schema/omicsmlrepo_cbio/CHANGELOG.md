@@ -7,6 +7,18 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [2.0.0] - 2026-12-15
+
+- `sample_type`: static enum trimmed from 13 to 9 values. Removed
+  `Clinical Relapse` (NCIT:C191345), `First Relapse` (NCIT:C123399),
+  `Fourth Relapse` (NCIT:C168815) and `Metastatic Malignant Neoplasm`
+  (NCIT:C36263). The remaining values are `Primary Neoplasm`,
+  `Metastatic Neoplasm`, `Recurrent Neoplasm`, `Neoplasm`,
+  `Benign Neoplasm`, `Locally Recurrent Disease`, `Distant Metastasis`,
+  `Localized Neoplasm` and `relapse`, with their term IDs unchanged.
+  Removing allowed values is a major bump.
+- LinkML, target_attrs and allowed-values artifacts rebuilt.
+
 ## [1.2.0] - 2026-12-15
 
 - `smoker`: corpus type widened from `static_enum` to
