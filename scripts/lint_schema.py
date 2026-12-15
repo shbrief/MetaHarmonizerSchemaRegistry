@@ -76,9 +76,10 @@ CANONICAL = [
     "col.name", "col.class", "unique", "required", "scope", "unit.of",
     "value.of", "propagate.study.value", "multiplevalues", "delimiter", "separator",
     "description", "corpus.type", "allowedvalues", "static.enum",
-    "dynamic.enum", "dynamic.enum.property", "dynamic.enum.exclude",
+    "dynamic.enum", "dynamic.enum.label", "dynamic.enum.property", "dynamic.enum.exclude",
 ]
-OPTIONAL = {"scope", "unit.of", "value.of", "propagate.study.value", "dynamic.enum.exclude"}
+OPTIONAL = {"scope", "unit.of", "value.of", "propagate.study.value",
+            "dynamic.enum.label", "dynamic.enum.exclude"}
 # Old spellings and their replacements.
 RENAMED = {"Separater": "separator", "uniqueness": "unique", "requiredness": "required",
            "dynamic_enum": "dynamic.enum", "dynamic_enum_property": "dynamic.enum.property"}
