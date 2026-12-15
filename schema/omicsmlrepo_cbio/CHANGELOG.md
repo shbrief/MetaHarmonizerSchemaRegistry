@@ -7,6 +7,28 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [1.2.0] - 2026-12-15
+
+- `smoker`: corpus type widened from `static_enum` to
+  `dynamic_enum|static_enum`, adding the dynamic root `NCIT:C17998`
+  (`Unknown`, property `descendant`) for records where smoking behavior is
+  not recorded. The branch is tiny: `Unknown` itself plus its single NCIt
+  descendant (`NCIT:C150003`, Unknown Transformation). The four SNOMED
+  static values are unchanged.
+- `body_site`: dynamic roots widened with `NCIT:C17998` (`Unknown`) and
+  `NCIT:C41132` (`None`). `NCIT:C41132` has no descendants, so it
+  contributes only the root term itself. The anatomy roots, `descendant`
+  property and excludes (`NCIT:C21599|NCIT:C34070`) are unchanged.
+- Note on root reachability: the corpus builder (MetaHarmonizer
+  `CombinedCorpusBuilder`, `include_root=True`) includes each dynamic root
+  itself, so `Unknown` and `None` are themselves valid values there. The
+  LinkML `reachable_from` includes emitted by `build_schema_artifacts.py`
+  do not set `include_self`, so a strict LinkML evaluator reaches only the
+  roots' descendants.
+- `omicsmlprepo_cbio.linkml.yaml` rebuilt; the target_attrs, allowed-values
+  and alias artifacts are unchanged (`smoker`'s static labels were already
+  in the value dict).
+
 ## [1.1.1] - 2026-12-15
 
 - LinkML artifact rebuilt to restore the `dynamic.enum.exclude` -> `minus`

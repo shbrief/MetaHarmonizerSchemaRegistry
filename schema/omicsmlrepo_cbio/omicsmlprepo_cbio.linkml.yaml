@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 1.1.1
+version: 1.2.0
 last_updated_on: '2026-12-15'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -105,8 +105,8 @@ slots:
     range: body_site_enum
     multivalued: true
     comments:
-    - 'Values should be descendants of: NCIT:C12219, NCIT:C13442, NCIT:C73706, excluding
-      the branches of: NCIT:C21599, NCIT:C34070'
+    - 'Values should be descendants of: NCIT:C12219, NCIT:C13442, NCIT:C73706, NCIT:C17998,
+      NCIT:C41132, excluding the branches of: NCIT:C21599, NCIT:C34070'
   cancer_type:
     description: A type(s) of cancer (relevant to the sample) which the patient has
       been diagnosed with
@@ -191,6 +191,8 @@ slots:
       the past smoking behavior information is unavailable.
     range: smoker_enum
     multivalued: true
+    comments:
+    - 'Values should be descendants of: NCIT:C17998'
   specimen_type:
     description: The type of a material sample taken from a biological entity for
       testing, diagnostic, propagation, treatment or research purposes. This includes
@@ -358,6 +360,20 @@ enums:
         source_ontology: obo:ncit
         source_nodes:
         - NCIT:C73706
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C17998
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C41132
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
@@ -566,6 +582,14 @@ enums:
       Male:
         meaning: NCIT:C20197
   smoker_enum:
+    include:
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C17998
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
     permissible_values:
       Smoker (finding):
         meaning: SNOMED:77176002
