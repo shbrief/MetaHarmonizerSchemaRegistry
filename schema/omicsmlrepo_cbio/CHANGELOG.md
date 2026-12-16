@@ -7,6 +7,15 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [3.2.0] - 2026-12-15
+
+- `ancestry`: static allowed value `Not Available` (`NCIT:C126101`) added
+  alongside `Not Otherwise Specified` and `Response Declined` for records
+  where ancestry was not collected or not released. The dynamic root
+  (`HANCESTRO:0004`, property `children`) is unchanged.
+- LinkML and allowed-values artifacts rebuilt; target_attrs and alias
+  artifacts are unchanged.
+
 ## [3.1.0] - 2026-12-15
 
 - `treatment_name`: dynamic root `NCIT:C41132` (`None`, property `descendant`)
