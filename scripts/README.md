@@ -43,7 +43,9 @@ python scripts/build_schema_artifacts.py --input schema/gdc/gdc_schema.csv --no-
 
 Flags (identical in both): `--input`, `--outdir` (default: dir of `--input`),
 `--prefix` (default: input filename minus `_schema.csv`), `--model`,
-`--schema-domain` (default `cancer_genomics`), `--no-alias`.
+`--schema-domain` (default `cancer_genomics`), `--no-alias`,
+`--release-data`/`--top-n`. Python only: `--icdo-mapping`/`--icdo-fields`
+(see Notes).
 
 ## Notes
 
@@ -55,6 +57,24 @@ Flags (identical in both): `--input`, `--outdir` (default: dir of `--input`),
   `corpus.type` contains an enum token (`static_enum`, `custom_enum`, `binary`) —
   including compound types like `dynamic_enum|static_enum`; its `allowedvalues`
   are split on `|`.
+- **ICD-O-3 aliases** (Python only, network). `--icdo-mapping <TSV path or URL>`
+  writes `<prefix>_icdo_aliases.json` next to `--input` from an NCI EVS
+  "ICD-O-3 ↔ NCIt" mapping file (e.g.
+  `ICD-O-3.1-NCIt_Morphology_Mapping.txt` from
+  <https://evs.nci.nih.gov/ftp1/NCI_Thesaurus/Mappings/ICD-O-3_Mappings/>).
+  For each `--icdo-fields` field (default `histology`) it resolves the field's
+  `dynamic.enum` branch via NCI EVSREST and keeps the ICD-O codes whose NCIt
+  target lands inside it, emitting `{alias: current NCIt preferred label}` for
+  the ICD-O code (`8140/3`), its preferred string and its synonyms (PT + SY
+  rows). Codes outside the branch (`out_of_corpus` — mostly entities NCIt
+  files under *Neoplasm by Site*/*Special Category*, e.g. Kaposi sarcoma),
+  retired NCIt targets (`retired`) and codes with no NCIt mapping (`unmapped`)
+  are reported in the artifact rather than silently dropped. The file is
+  committed; `build_ontology_artifacts.py` merges its aliases into the field's
+  `synonym_lookup`, so `8140/3` or `Adenocarcinoma, NOS` normalize to the
+  in-corpus label `Adenocarcinoma`. Note the EVS file is ICD-O-**3.1**-based:
+  codes added in ICD-O-3.2 are absent (they surface in `unmapped` only if the
+  file lists them).
 - **Delimiter.** `|` is the single list delimiter across the schema: enum
   `allowedvalues`, positional `static.enum` ids, multi-node `dynamic.enum`
   roots, and compound `corpus.type` tokens all use it. (`;`/`<;>` in the
@@ -89,6 +109,11 @@ EVSREST** API, **all other** ontologies via **EBI OLS4** (both keyless). It writ
 |--------|----------|
 | `corpus/<field>[_<ontology>]_corpus.csv` (+ `.json`) | **OntoMapEngine** `corpus_df` (mixed-ontology fields split one CSV per ontology) |
 | `<prefix>_ontology_terms.json` | R `validateDataAgainstSchema(ontology_terms=)` via `OmicsMLRepoCuration::loadOntologyTerms()` |
+
+If a committed `<prefix>_icdo_aliases.json` sits next to `--input` (see
+**ICD-O-3 aliases** above), its per-field aliases are merged into that field's
+`synonym_lookup` here, with the corpus's own labels and synonyms taking
+precedence.
 
 This closes the loop for both goals: the same materialized terms **populate the
 target corpus** (matching) and **feed validation** of `dynamic_enum` /

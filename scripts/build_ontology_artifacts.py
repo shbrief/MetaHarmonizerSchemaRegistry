@@ -15,6 +15,11 @@
 #                                                    ontology_terms argument, via
 #                                                    OmicsMLRepoCuration::loadOntologyTerms)
 #
+# If a committed <prefix>_icdo_aliases.json sits next to --input (built by
+# build_schema_artifacts.py --icdo-mapping), its per-field aliases (ICD-O-3
+# code / term -> in-corpus NCIt preferred label) are merged into that field's
+# synonym_lookup, with existing labels and synonyms taking precedence.
+#
 # Unlike build_schema_artifacts.py (offline except the LLM alias step), this
 # script calls ontology REST APIs to expand branches and fetch synonyms, so it
 # needs network access. NCIt terms (NCIT: prefix) are resolved via the NCI
@@ -63,6 +68,36 @@ def read_schema(path: str) -> pd.DataFrame:
     )
 
 
+def merge_icdo_aliases(onto_terms: dict[str, dict], icdo_path: Path) -> None:
+    """Merge committed ICD-O aliases into each field's ``synonym_lookup``.
+
+    Precedence mirrors ``CombinedCorpusBuilder.to_ontology_terms``: an alias
+    that matches an existing label (case-insensitively) or an
+    already-claimed synonym is not added.
+    """
+    if not icdo_path.exists():
+        return
+    with open(icdo_path, encoding="utf-8") as fh:
+        icdo = json.load(fh)
+    for field, spec in icdo.get("fields", {}).items():
+        ot = onto_terms.get(field)
+        if ot is None:
+            print(f"[icdo] {field}: in {icdo_path.name} but has no corpus; skipped",
+                  file=sys.stderr)
+            continue
+        label_keys = {l.lower() for l in ot["labels"]}
+        lookup = ot["synonym_lookup"]
+        added = 0
+        for alias, label in spec.get("aliases", {}).items():
+            if alias.lower() in label_keys or alias in lookup:
+                continue
+            lookup[alias] = label
+            added += 1
+        print(f"[icdo] {field}: {added} ICD-O aliases merged into synonym_lookup "
+              f"(of {len(spec.get('aliases', {}))} in {icdo_path.name})",
+              file=sys.stderr)
+
+
 def parse_args(argv=None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", required=True)
@@ -104,6 +139,8 @@ def main(argv=None) -> int:
               f"({', '.join(written)})", file=sys.stderr)
 
     onto_terms = schema_to_ontology_terms(corpora)
+    merge_icdo_aliases(onto_terms,
+                       Path(args.input).parent / f"{prefix}_icdo_aliases.json")
     ot_path = outdir / f"{prefix}_ontology_terms.json"
     with open(ot_path, "w", encoding="utf-8") as fh:
         json.dump(onto_terms, fh, indent=2, ensure_ascii=False)

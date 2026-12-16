@@ -36,6 +36,16 @@
 # the top-N curated values of each dynamic_enum field. Every build merges that
 # committed file into the value dict (artifact 3), so a build without
 # --release-data (CI included) reproduces it.
+#
+# --icdo-mapping regenerates <prefix>_icdo_aliases.json (next to --input) from
+# an NCI EVS "ICD-O-3 <-> NCIt" mapping TSV (path or URL): for each --icdo-fields
+# field (default: histology) it keeps the ICD-O codes whose NCIt target falls
+# inside the field's dynamic.enum branch (resolved live via NCI EVSREST — needs
+# network) and emits {alias: preferred NCIt label} entries for the ICD-O code
+# ("8140/3"), its preferred string and its synonyms. Codes whose target is
+# outside the branch, retired in NCIt, or unmapped are reported in the artifact
+# instead of silently dropped. The committed file is merged into the field's
+# synonym_lookup by build_ontology_artifacts.py.
 # =============================================================================
 from __future__ import annotations
 
@@ -433,6 +443,233 @@ def write_allowed_values(df: pd.DataFrame, outdir: Path, prefix: str,
 
 
 # --------------------------------------------------------------------------- #
+# ICD-O-3 alias layer (NCI EVS ICD-O-3 <-> NCIt mapping; network: NCI EVSREST)
+# --------------------------------------------------------------------------- #
+EVS_API = "https://api-evsrest.nci.nih.gov/api/v1"
+
+# EVS mapping rows used as aliases: preferred terms and synonyms. Related (RT),
+# obsolete (ORT/OP) and the remaining bookkeeping term types are not synonymous
+# with the target concept and are skipped.
+ICDO_ALIAS_TERM_TYPES = {"PT", "SY"}
+
+
+def icdo_aliases_path(schema_dir: Path, prefix: str) -> Path:
+    """``<prefix>_icdo_aliases.json``: committed next to the schema table."""
+    return schema_dir / f"{prefix}_icdo_aliases.json"
+
+
+def _evs_json(path: str, timeout: int = 120):
+    """GET ``EVS_API + path`` as JSON, with one retry."""
+    import urllib.request
+
+    url = f"{EVS_API}{path}"
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(url, timeout=timeout) as resp:
+                return json.load(resp)
+        except Exception:
+            if attempt == 2:
+                raise
+
+
+def _fetch_ncit_branch(roots: list[str], excludes: list[str]) -> dict[str, str]:
+    """``{NCIt code: current preferred name}`` for the branch the enum spans.
+
+    Each NCIT root contributes itself plus all transitive descendants (the
+    corpus `include_root` semantics); each exclude removes itself plus its
+    descendants (the LinkML ``minus`` / ``include_self`` semantics). Non-NCIT
+    roots are skipped with a warning — the ICD-O layer is NCIt-only.
+    """
+    branch: dict[str, str] = {}
+    for root in roots:
+        prefix, _, local = root.partition(":")
+        if prefix.upper() != "NCIT":
+            print(f"      [icdo] non-NCIt root {root} skipped", file=sys.stderr)
+            continue
+        concept = _evs_json(f"/concept/ncit/{local}?include=minimal")
+        branch[local] = concept["name"]
+        for d in _evs_json(f"/concept/ncit/{local}/descendants?maxLevel=100"):
+            branch[d["code"]] = d["name"]
+    for ex in excludes:
+        prefix, _, local = ex.partition(":")
+        if prefix.upper() != "NCIT" or local not in branch:
+            continue
+        branch.pop(local, None)
+        for d in _evs_json(f"/concept/ncit/{local}/descendants?maxLevel=100"):
+            branch.pop(d["code"], None)
+    return branch
+
+
+def _fetch_concept_status(codes: list[str]) -> dict[str, dict]:
+    """Batch-resolve NCIt codes -> ``{code: {"name", "active"}}`` via EVSREST."""
+    out: dict[str, dict] = {}
+    for i in range(0, len(codes), 100):
+        chunk = codes[i:i + 100]
+        for c in _evs_json(f"/concept/ncit?list={','.join(chunk)}&include=minimal"):
+            out[c["code"]] = {"name": c.get("name", ""),
+                              "active": bool(c.get("active", True))}
+    return out
+
+
+def read_icdo_mapping(path_or_url: str) -> list[dict]:
+    """Parse an NCI EVS ICD-O-3 <-> NCIt mapping TSV (path or https URL).
+
+    Keeps PT/SY rows of real ICD-O codes (``xxxx/x`` morphology, ``Cxx.x``
+    topography) and returns
+    ``[{icdo_code, term_type, icdo_string, ncit_code}]`` in file order.
+    """
+    import csv as _csv
+
+    if re.match(r"^https?://", path_or_url):
+        import urllib.request
+        with urllib.request.urlopen(path_or_url, timeout=120) as resp:
+            text = resp.read().decode("utf-8-sig")
+    else:
+        text = Path(path_or_url).read_text(encoding="utf-8-sig")
+
+    rows: list[dict] = []
+    for row in _csv.DictReader(text.splitlines(), delimiter="\t"):
+        code = (row.get("ICD-O Code") or "").strip()
+        tt = (row.get("Term Type") or "").strip()
+        # Hierarchical/axis rows have bare numeric codes; real ICD-O codes are
+        # xxxx/x (morphology) or Cxx.x (topography).
+        if tt not in ICDO_ALIAS_TERM_TYPES or not re.search(r"[/.]", code):
+            continue
+        rows.append({
+            "icdo_code": code,
+            "term_type": tt,
+            "icdo_string": (row.get("ICD-O string") or "").strip(),
+            "ncit_code": (row.get("NCIt Code (if present)") or "").strip(),
+        })
+    return rows
+
+
+def build_icdo_aliases(df: pd.DataFrame, mapping: str, fields: list[str],
+                       out_path: Path) -> Path:
+    """Write ``<prefix>_icdo_aliases.json``: per field, ``{alias: label}``.
+
+    An alias resolves to the *current* NCIt preferred name (from EVSREST, which
+    also serves the corpus labels, so alias targets and corpus labels agree).
+    Aliases are claimed first-come (PT rows by ICD-O code, then SY rows), never
+    overwritten, and an alias identical to its own target is dropped. ICD-O
+    codes whose NCIt target is outside the enum branch (``out_of_corpus``),
+    retired in NCIt (``retired``), or absent from the mapping (``unmapped``)
+    are reported per field so coverage stays visible.
+
+    The field's corpus is the ``dynamic.enum`` branch *plus* its pinned
+    ``static.enum`` terms. A pinned term keeps its positional ``allowedvalues``
+    label (the label the committed schema validates against); a pinned term
+    with no positional label falls back to its current EVSREST name.
+    """
+    rows = read_icdo_mapping(mapping)
+    by_field: dict[str, dict] = {}
+
+    for field in fields:
+        match = df[df["col.name"] == field]
+        if match.empty:
+            raise SystemExit(f"--icdo-fields: '{field}' is not in the schema")
+        row = match.iloc[0]
+        roots = [r.strip() for r in str(row.get("dynamic.enum") or "").split("|")
+                 if r.strip() not in ("", "NA", "nan")]
+        if not roots:
+            raise SystemExit(f"--icdo-fields: '{field}' has no dynamic.enum roots")
+        ex = row.get("dynamic.enum.exclude")
+        excludes = ([] if _isna(ex) else
+                    [x.strip() for x in str(ex).split("|") if x.strip() not in ("", "NA")])
+
+        print(f"      [icdo] {field}: fetching NCIt branch "
+              f"{' + '.join(roots)}", file=sys.stderr)
+        branch = _fetch_ncit_branch(roots, excludes)
+
+        # Pinned static.enum terms are part of the corpus too. Pair each id
+        # with its positional allowedvalues label (the schema's own label);
+        # ids past the label list get their current EVSREST name.
+        se = row.get("static.enum")
+        static_ids = ([] if _isna(se) else
+                      [x.strip() for x in str(se).split("|")])
+        av = row.get("allowedvalues")
+        static_labels = ([] if _isna(av) else
+                         [x.strip() for x in str(av).split("|")])
+        unlabeled: list[str] = []
+        for i, sid in enumerate(static_ids):
+            if sid in ("", "NA") or not sid.upper().startswith("NCIT"):
+                continue
+            code = sid.partition(":")[2] or sid
+            if i < len(static_labels) and static_labels[i]:
+                branch.setdefault(code, static_labels[i])
+            else:
+                unlabeled.append(code)
+        if unlabeled:
+            for code, info in _fetch_concept_status(unlabeled).items():
+                branch.setdefault(code, info["name"])
+        if static_ids:
+            print(f"      [icdo] {field}: + {len(static_ids)} pinned "
+                  f"static.enum terms", file=sys.stderr)
+
+        pt_rows = sorted((r for r in rows if r["term_type"] == "PT"),
+                         key=lambda r: r["icdo_code"])
+        sy_rows = sorted((r for r in rows if r["term_type"] == "SY"),
+                         key=lambda r: (r["icdo_code"], r["icdo_string"]))
+
+        aliases: dict[str, str] = {}
+        unmapped: list[str] = []
+        outside: dict[str, str] = {}  # icdo_code -> ncit code (not in branch)
+
+        def _claim(alias: str, label: str) -> None:
+            if alias and alias.lower() != label.lower() and alias not in aliases:
+                aliases[alias] = label
+
+        for r in pt_rows:
+            if not r["ncit_code"]:
+                unmapped.append(r["icdo_code"])
+            elif r["ncit_code"] in branch:
+                label = branch[r["ncit_code"]]
+                _claim(r["icdo_code"], label)
+                _claim(r["icdo_string"], label)
+            else:
+                outside[r["icdo_code"]] = r["ncit_code"]
+        for r in sy_rows:
+            if r["ncit_code"] in branch:
+                _claim(r["icdo_string"], branch[r["ncit_code"]])
+
+        status = _fetch_concept_status(sorted(set(outside.values())))
+        out_of_corpus: dict[str, dict] = {}
+        retired: dict[str, dict] = {}
+        for icdo_code, ncit in outside.items():
+            info = status.get(ncit, {"name": "", "active": True})
+            entry = {"ncit": ncit, "label": info["name"]}
+            (out_of_corpus if info["active"] else retired)[icdo_code] = entry
+
+        n_codes = len(pt_rows)
+        by_field[field] = {
+            "roots": roots,
+            "excludes": excludes,
+            "n_icdo_codes": n_codes,
+            "n_in_corpus": n_codes - len(unmapped) - len(outside),
+            "aliases": aliases,
+            "out_of_corpus": out_of_corpus,
+            "retired": retired,
+            "unmapped": unmapped,
+        }
+        print(f"      [icdo] {field}: {by_field[field]['n_in_corpus']}/{n_codes} "
+              f"ICD-O codes in corpus -> {len(aliases)} aliases "
+              f"({len(out_of_corpus)} out-of-corpus, {len(retired)} retired, "
+              f"{len(unmapped)} unmapped)", file=sys.stderr)
+
+    payload = {
+        "source": Path(mapping).name if not re.match(r"^https?://", mapping)
+        else mapping.rsplit("/", 1)[-1],
+        "term_types": sorted(ICDO_ALIAS_TERM_TYPES),
+        "fields": by_field,
+    }
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2, ensure_ascii=False)
+        fh.write("\n")
+    print(f"      ICD-O aliases         -> {out_path}", file=sys.stderr)
+    return out_path
+
+
+# --------------------------------------------------------------------------- #
 # 4. LLM alias dictionary (needs API key)
 # --------------------------------------------------------------------------- #
 def write_alias_dict(
@@ -506,6 +743,13 @@ def parse_args(argv=None) -> argparse.Namespace:
                         "before building.")
     p.add_argument("--top-n", type=int, default=50,
                    help="Curated values kept per dynamic_enum field (default 50).")
+    p.add_argument("--icdo-mapping", default=None,
+                   help="NCI EVS ICD-O-3 <-> NCIt mapping TSV (path or URL). "
+                        "Regenerates <prefix>_icdo_aliases.json next to --input "
+                        "(network: NCI EVSREST).")
+    p.add_argument("--icdo-fields", default="histology",
+                   help="Comma-separated dynamic_enum fields the ICD-O aliases "
+                        "target (default: histology).")
     return p.parse_args(argv)
 
 
@@ -524,6 +768,11 @@ def main(argv=None) -> int:
     ex_path = examples_path(Path(args.input).parent, prefix)
     if args.release_data:
         write_value_examples(df, args.release_data, ex_path, args.top_n)
+
+    if args.icdo_mapping:
+        fields = [f.strip() for f in args.icdo_fields.split(",") if f.strip()]
+        build_icdo_aliases(df, args.icdo_mapping, fields,
+                           icdo_aliases_path(Path(args.input).parent, prefix))
 
     write_linkml(df, outdir, prefix, meta)
     ta = write_target_attrs(df, outdir, prefix)
