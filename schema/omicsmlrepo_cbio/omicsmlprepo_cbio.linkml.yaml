@@ -1,7 +1,7 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 3.3.0
-last_updated_on: '2026-12-15'
+version: 3.4.0
+last_updated_on: '2026-12-16'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -517,6 +517,481 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+    permissible_values:
+      Adenomatoid Odontogenic Tumor:
+        meaning: NCIT:C4310
+      Adenomyoma:
+        meaning: NCIT:C3726
+      Adrenal Gland Myelolipoma:
+        meaning: NCIT:C3736
+      Adrenal Gland Pheochromocytoma:
+        meaning: NCIT:C3326
+      Adrenal Rest Tumor:
+        meaning: NCIT:C2860
+      Adult Cystic Nephroma:
+        meaning: NCIT:C7504
+      Adult Granulosa Cell Tumor:
+        meaning: NCIT:C66750
+      Alveolar Soft Part Sarcoma:
+        meaning: NCIT:C3750
+      Ameloblastic Fibro-Odontoma:
+        meaning: NCIT:C3710
+      Ameloblastic Fibrodentinoma:
+        meaning: NCIT:C66800
+      Ameloblastic Fibroma:
+        meaning: NCIT:C4316
+      Ameloblastoma:
+        meaning: NCIT:C4313
+      Angiomatoid Fibrous Histiocytoma:
+        meaning: NCIT:C6494
+      Angiomyolipoma:
+        meaning: NCIT:C3734
+      Angiomyosarcoma:
+        meaning: NCIT:C66771
+      Angiosarcoma:
+        meaning: NCIT:C3088
+      Aorticopulmonary Paraganglioma:
+        meaning: NCIT:C4218
+      Askin Tumor:
+        meaning: NCIT:C7542
+      Atypical Fibroxanthoma:
+        meaning: NCIT:C4246
+      Atypical Teratoid/Rhabdoid Tumor:
+        meaning: NCIT:C6906
+      Benign Hemangioendothelioma:
+        meaning: NCIT:C66779
+      Benign Hemangiopericytoma:
+        meaning: NCIT:C4300
+      Benign Leydig Cell Tumor:
+        meaning: NCIT:C4212
+      Benign Mesenchymoma:
+        meaning: NCIT:C4267
+      Benign Neoplasm:
+        meaning: NCIT:C3677
+      Benign Odontogenic Neoplasm:
+        meaning: NCIT:C4306
+      Benign Phyllodes Tumor:
+        meaning: NCIT:C4274
+      Benign Sertoli Cell Tumor:
+        meaning: NCIT:C67012
+      Benign Soft Tissue Neoplasm:
+        meaning: NCIT:C4242
+      Benign Stromal Tumor:
+        meaning: NCIT:C66772
+      Benign Synovial Neoplasm:
+        meaning: NCIT:C3829
+      Benign Thymoma:
+        meaning: NCIT:C66746
+      Bile Duct Mucinous Cystic Neoplasm:
+        meaning: NCIT:C4129
+      Biphasic Synovial Sarcoma:
+        meaning: NCIT:C4279
+      Borderline Phyllodes Tumor:
+        meaning: NCIT:C7503
+      Branchioma:
+        meaning: NCIT:C53595
+      Breast Fibroadenoma:
+        meaning: NCIT:C3744
+      Breast Giant Fibroadenoma:
+        meaning: NCIT:C4273
+      Breast Intracanalicular Fibroadenoma:
+        meaning: NCIT:C4271
+      Breast Intracystic Papillary Carcinoma:
+        meaning: NCIT:C7645
+      Breast Pericanalicular Fibroadenoma:
+        meaning: NCIT:C4272
+      Calcifying Cystic Odontogenic Tumor:
+        meaning: NCIT:C54319
+      Calcifying Epithelial Odontogenic Tumor:
+        meaning: NCIT:C54301
+      Capillary Hemangioma:
+        meaning: NCIT:C7457
+      Carcinoid Tumor of Uncertain Malignant Potential:
+        meaning: NCIT:C65196
+      Carcinoma Simplex:
+        meaning: NCIT:C65195
+      Carcinosarcoma:
+        meaning: NCIT:C34448
+      Carotid Body Paraganglioma:
+        meaning: NCIT:C2932
+      Cavernous Hemangioma:
+        meaning: NCIT:C3086
+      Cavernous Lymphangioma:
+        meaning: NCIT:C53316
+      Cemento-Ossifying Fibroma:
+        meaning: NCIT:C8422
+      Central Nervous System Medulloepithelioma:
+        meaning: NCIT:C4327
+      Chondroid Chordoma:
+        meaning: NCIT:C6902
+      Chordoma:
+        meaning: NCIT:C2947
+      Clear Cell Adenofibroma:
+        meaning: NCIT:C8987
+      Clear Cell Sarcoma of Soft Tissue:
+        meaning: NCIT:C3745
+      Clear Cell Sarcoma of the Kidney:
+        meaning: NCIT:C4264
+      Complex Odontoma:
+        meaning: NCIT:C4309
+      Compound Odontoma:
+        meaning: NCIT:C3711
+      Cystic Lymphangioma:
+        meaning: NCIT:C3724
+      Cystic Partially Differentiated Kidney Nephroblastoma:
+        meaning: NCIT:C6897
+      Cystic Tumor of the Atrioventricular Node:
+        meaning: NCIT:C45754
+      Dedifferentiated Chordoma:
+        meaning: NCIT:C48876
+      Desmoplastic Small Round Cell Tumor:
+        meaning: NCIT:C8300
+      Desmoplastic/Nodular Medulloblastoma:
+        meaning: NCIT:C4956
+      Ectomesenchymoma:
+        meaning: NCIT:C4716
+      Enterochromaffin-Like Cell Neuroendocrine Tumor:
+        meaning: NCIT:C27252
+      Epithelial Synovial Sarcoma:
+        meaning: NCIT:C4278
+      Epithelioid Hemangioendothelioma:
+        meaning: NCIT:C3800
+      Epithelioid Hemangioma:
+        meaning: NCIT:C4298
+      Epithelioid Sarcoma:
+        meaning: NCIT:C3714
+      Ewing Sarcoma:
+        meaning: NCIT:C4817
+      Extra-Adrenal Paraganglioma:
+        meaning: NCIT:C3309
+      Familial Adenomatous Polyposis:
+        meaning: NCIT:C3339
+      Female Reproductive System Adenofibroma:
+        meaning: NCIT:C8984
+      Fibroblastic Liposarcoma:
+        meaning: NCIT:C6509
+      Fibrofolliculoma:
+        meaning: NCIT:C43331
+      Fibromyxoid Tumor:
+        meaning: NCIT:C66760
+      Florid Cemento-Osseous Dysplasia:
+        meaning: NCIT:C8381
+      Ganglioneuroblastoma:
+        meaning: NCIT:C3790
+      Ganglioneuroma:
+        meaning: NCIT:C3049
+      Ganglioneuromatosis:
+        meaning: NCIT:C66804
+      Gastrin-Producing Neuroendocrine Tumor:
+        meaning: NCIT:C3050
+      Giant Cell and Spindle Cell Carcinoma:
+        meaning: NCIT:C65160
+      Giant Cell Sarcoma:
+        meaning: NCIT:C66759
+      Giant Cell Tumor of Bone:
+        meaning: NCIT:C121932
+      Glassy Cell Carcinoma:
+        meaning: NCIT:C65159
+      Gliomatosis Cerebri:
+        meaning: NCIT:C4318
+      Gonadoblastoma:
+        meaning: NCIT:C3754
+      Hemangioblastoma:
+        meaning: NCIT:C3801
+      Hemangioendothelioma:
+        meaning: NCIT:C3084
+      Hemangioma:
+        meaning: NCIT:C3085
+      Hemangiopericytoma:
+        meaning: NCIT:C3087
+      Hemolymphangioma:
+        meaning: NCIT:C66792
+      Hepatoblastoma:
+        meaning: NCIT:C3728
+      High Risk Gastrointestinal Stromal Tumor:
+        meaning: NCIT:C27243
+      Hydatidiform Mole:
+        meaning: NCIT:C3110
+      Intermediate Immature Teratoma:
+        meaning: NCIT:C4288
+      Intraepidermal Epithelioma of Jadassohn:
+        meaning: NCIT:C4110
+      Intramuscular Hemangioma:
+        meaning: NCIT:C3699
+      Invasive Hydatidiform Mole:
+        meaning: NCIT:C6985
+      Jugulotympanic Paraganglioma:
+        meaning: NCIT:C3061
+      Juvenile Breast Fibroadenoma:
+        meaning: NCIT:C4276
+      Juvenile Granulosa Cell Tumor:
+        meaning: NCIT:C4207
+      Juxtaglomerular Cell Tumor:
+        meaning: NCIT:C4162
+      Kaposi Sarcoma:
+        meaning: NCIT:C9087
+      Kidney Wilms Tumor:
+        meaning: NCIT:C40407
+      Large Cell Medulloblastoma:
+        meaning: NCIT:C6904
+      Leydig Cell Tumor:
+        meaning: NCIT:C3188
+      Linitis Plastica:
+        meaning: NCIT:C3190
+      Liver Embryonal Sarcoma:
+        meaning: NCIT:C27096
+      Low Risk Gastrointestinal Stromal Tumor:
+        meaning: NCIT:C27242
+      Lung Adenocarcinoma with Mixed Bronchioloalveolar and Invasive Components:
+        meaning: NCIT:C65197
+      Lymphangioleiomyoma:
+        meaning: NCIT:C3204
+      Lymphangioleiomyomatosis:
+        meaning: NCIT:C3725
+      Lymphangioma:
+        meaning: NCIT:C8965
+      Lymphangiosarcoma:
+        meaning: NCIT:C3205
+      Lymphoproliferative Disorder:
+        meaning: NCIT:C9308
+      Malignancy in Giant Cell Tumor of Bone:
+        meaning: NCIT:C4304
+      Malignant Cell:
+        meaning: NCIT:C12917
+      Malignant Gastrinoma:
+        meaning: NCIT:C65188
+      Malignant Giant Cell Neoplasm:
+        meaning: NCIT:C4090
+      Malignant Granulosa Cell Tumor:
+        meaning: NCIT:C4205
+      Malignant Hemangiopericytoma:
+        meaning: NCIT:C4301
+      Malignant Histiocytosis:
+        meaning: NCIT:C7202
+      Malignant Leydig Cell Tumor:
+        meaning: NCIT:C4213
+      Malignant Mesenchymoma:
+        meaning: NCIT:C4268
+      Malignant Mixed Tumor of the Salivary Gland:
+        meaning: NCIT:C8025
+      Malignant Muscle Neoplasm:
+        meaning: NCIT:C4883
+      Malignant Neoplasm:
+        meaning: NCIT:C9305
+      Malignant Neoplasm, Uncertain Whether Primary or Metastatic:
+        meaning: NCIT:C65153
+      Malignant Odontogenic Neoplasm:
+        meaning: NCIT:C4812
+      Malignant Ovarian Thecoma:
+        meaning: NCIT:C6929
+      Malignant Pancreatic Glucagonoma:
+        meaning: NCIT:C65187
+      Malignant Pancreatic Insulinoma:
+        meaning: NCIT:C65186
+      Malignant Phyllodes Tumor:
+        meaning: NCIT:C4275
+      Malignant Sertoli Cell Tumor:
+        meaning: NCIT:C67006
+      Malignant Somatostatinoma:
+        meaning: NCIT:C65190
+      Malignant Spindle Cell Neoplasm:
+        meaning: NCIT:C27091
+      Malignant Trophoblastic Teratoma:
+        meaning: NCIT:C66778
+      Malignant Tumor, Small Cell Type:
+        meaning: NCIT:C65154
+      Malignant VIPoma:
+        meaning: NCIT:C65189
+      Medullary Carcinoma, Not Otherwise Specified:
+        meaning: NCIT:C66718
+      Medulloblastoma:
+        meaning: NCIT:C3222
+      Medullomyoblastoma:
+        meaning: NCIT:C3706
+      Melanotic Neuroectodermal Tumor:
+        meaning: NCIT:C3717
+      Meningeal Sarcomatosis:
+        meaning: NCIT:C4334
+      Mesenchymoma:
+        meaning: NCIT:C3233
+      Metastasizing Ameloblastoma:
+        meaning: NCIT:C54297
+      Metastatic Adrenal Gland Pheochromocytoma:
+        meaning: NCIT:C4220
+      Metastatic Extra-Adrenal Paraganglioma:
+        meaning: NCIT:C4219
+      Metastatic Neoplasm:
+        meaning: NCIT:C3261
+      Metastatic Paraganglioma:
+        meaning: NCIT:C8559
+      Mixed Cell Adenocarcinoma:
+        meaning: NCIT:C4158
+      Mixed Mesodermal (Mullerian) Tumor:
+        meaning: NCIT:C3730
+      Multiple Endocrine Neoplasia:
+        meaning: NCIT:C6432
+      Myelodysplastic Syndrome with Ring Sideroblasts:
+        meaning: NCIT:C4036
+      Myoepithelial Tumor:
+        meaning: NCIT:C40392
+      Myxoma:
+        meaning: NCIT:C6577
+      Myxosarcoma:
+        meaning: NCIT:C3255
+      Neoplasm, Uncertain Whether Benign or Malignant:
+        meaning: NCIT:C65157
+      Neoplastic Cell:
+        meaning: NCIT:C12922
+      Neuroblastoma:
+        meaning: NCIT:C3270
+      Neuroendocrine Tumor G2:
+        meaning: NCIT:C72074
+      Neurofibromatosis:
+        meaning: NCIT:C6727
+      Neuroma:
+        meaning: NCIT:C3275
+      Non-Metastatic Paraganglioma:
+        meaning: NCIT:C48314
+      Odontogenic Fibroma:
+        meaning: NCIT:C4314
+      Odontogenic Myxoma:
+        meaning: NCIT:C7501
+      Odontogenic Neoplasm:
+        meaning: NCIT:C3286
+      Odontoma:
+        meaning: NCIT:C3287
+      Ossifying Fibromyxoid Tumor:
+        meaning: NCIT:C6582
+      Ovarian Gynandroblastoma:
+        meaning: NCIT:C3072
+      Ovarian Hilus Cell Tumor:
+        meaning: NCIT:C4214
+      Ovarian Luteinized Thecoma:
+        meaning: NCIT:C4203
+      Ovarian Sclerosing Stromal Tumor:
+        meaning: NCIT:C4204
+      Ovarian Sex Cord-Stromal Tumor:
+        meaning: NCIT:C4862
+      Ovarian Steroid Cell Tumor:
+        meaning: NCIT:C4215
+      Ovarian Stromal Luteoma:
+        meaning: NCIT:C3202
+      Ovarian Stromal Tumor with Minor Sex Cord Elements:
+        meaning: NCIT:C66749
+      Pancreatic Insulinoma:
+        meaning: NCIT:C95598
+      Pancreatic Neuroendocrine Neoplasm:
+        meaning: NCIT:C27031
+      Pancreatoblastoma:
+        meaning: NCIT:C4265
+      Papillary Intralymphatic Angioendothelioma:
+        meaning: NCIT:C7526
+      Parachordoma:
+        meaning: NCIT:C6581
+      Paraganglioma:
+        meaning: NCIT:C3308
+      Parasympathetic Paraganglioma:
+        meaning: NCIT:C4217
+      Partial Hydatidiform Mole:
+        meaning: NCIT:C4293
+      Periosteal Fibrosarcoma:
+        meaning: NCIT:C66763
+      Peripheral Odontogenic Fibroma:
+        meaning: NCIT:C4315
+      Peripheral Primitive Neuroectodermal Tumor:
+        meaning: NCIT:C9341
+      Pituicytoma:
+        meaning: NCIT:C94524
+      Pituitary Gland Acidophil Adenoma:
+        meaning: NCIT:C6780
+      Pituitary Gland Acidophil Carcinoma:
+        meaning: NCIT:C4147
+      Pituitary Gland Basophil Adenoma:
+        meaning: NCIT:C2856
+      Pituitary Gland Basophil Carcinoma:
+        meaning: NCIT:C4150
+      Pituitary Gland Chromophobe Adenoma:
+        meaning: NCIT:C2857
+      Pituitary Gland Mixed Acidophil-Basophil Adenoma:
+        meaning: NCIT:C4148
+      Pleomorphic Adenoma:
+        meaning: NCIT:C8602
+      Pleuropulmonary Blastoma:
+        meaning: NCIT:C5669
+      Polar Spongioblastoma:
+        meaning: NCIT:C66801
+      Polygonal Cell Carcinoma:
+        meaning: NCIT:C65161
+      Post-Transplant Lymphoproliferative Disorder:
+        meaning: NCIT:C4727
+      Precancerous Melanosis:
+        meaning: NCIT:C4233
+      Primitive Neuroectodermal Tumor:
+        meaning: NCIT:C3716
+      Pulmonary Adenomatosis:
+        meaning: NCIT:C3763
+      Rhabdoid Tumor:
+        meaning: NCIT:C3808
+      Round Cell Liposarcoma:
+        meaning: NCIT:C4252
+      Sarcoma:
+        meaning: NCIT:C9118
+      Sarcomatosis:
+        meaning: NCIT:C4243
+      Sertoli Cell Tumor:
+        meaning: NCIT:C39976
+      Small Cell Carcinoma, Fusiform Cell Type:
+        meaning: NCIT:C27092
+      Small Cell Intermediate Cell Carcinoma:
+        meaning: NCIT:C4099
+      Small Round Cell Sarcoma:
+        meaning: NCIT:C3746
+      Somatostatin-Producing Neuroendocrine Tumor:
+        meaning: NCIT:C3379
+      Spindle Cell Hemangioma:
+        meaning: NCIT:C4754
+      Spindle Cell Sarcoma:
+        meaning: NCIT:C27005
+      Spindle Cell Synovial Sarcoma:
+        meaning: NCIT:C4277
+      Spongioneuroblastoma:
+        meaning: NCIT:C66811
+      Squamous Odontogenic Tumor:
+        meaning: NCIT:C7112
+      Superficial Spreading Adenocarcinoma:
+        meaning: NCIT:C4125
+      Sympathetic Paraganglioma:
+        meaning: NCIT:C4216
+      Synovial Sarcoma:
+        meaning: NCIT:C3400
+      Testicular Mixed Sex Cord-Stromal Tumor:
+        meaning: NCIT:C66991
+      Testicular Sex Cord-Stromal Tumor, Not Otherwise Specified:
+        meaning: NCIT:C66748
+      Thecoma:
+        meaning: NCIT:C3405
+      Thyroid Gland Hyalinizing Trabecular Tumor:
+        meaning: NCIT:C6846
+      Thyroid Gland Well-Differentiated Tumor of Uncertain Malignant Potential:
+        meaning: NCIT:C27729
+      Tumorlet:
+        meaning: NCIT:C65162
+      Undifferentiated Pleomorphic Sarcoma:
+        meaning: NCIT:C4247
+      Undifferentiated Pleomorphic Sarcoma with Osteoclast-Like Giant Cells:
+        meaning: NCIT:C8380
+      Undifferentiated Sarcoma, Not Otherwise Specified:
+        meaning: NCIT:C121804
+      Venous Hemangioma:
+        meaning: NCIT:C4296
+      Verrucous Papilloma:
+        meaning: NCIT:C4101
+      Verrucous Venous Malformation:
+        meaning: NCIT:C4299
+      VIP-Producing Neuroendocrine Tumor:
+        meaning: NCIT:C26749
+      Water-Clear Cell Adenocarcinoma:
+        meaning: NCIT:C4156
   metastatic_site_enum:
     include:
     - reachable_from:

@@ -7,6 +7,24 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [3.4.0] - 2026-12-16
+
+- `histology`: 237 static allowed values added (`corpus.type` is now
+  `dynamic_enum|static_enum`), pinning the NCIt concepts that ICD-O-3
+  morphology codes map to but that NCIt files outside the field's dynamic
+  roots `NCIT:C28099`/`NCIT:C4741` — entities NCIt models as diseases under
+  *Neoplasm by Site*/*Neoplasm by Special Category* (e.g. Kaposi Sarcoma
+  `NCIT:C9087`, Ewing Sarcoma, Angiosarcoma) while ICD-O-3 treats them as
+  morphology. Labels and ids come from the NCI EVS
+  `ICD-O-3.1-NCIt_Morphology_Mapping.txt` resolution recorded in
+  `omicsmlprepo_cbio_icdo_aliases.json`; with them, 915/1065 ICD-O-3
+  morphology codes resolve to an in-corpus histology value (the remainder:
+  124 codes EVS leaves unmapped, 26 mapping to retired NCIt concepts, which
+  are not pinned). The dynamic roots are unchanged.
+- `omicsmlprepo_cbio_icdo_aliases.json` regenerated against the widened
+  corpus; LinkML and allowed-values artifacts rebuilt; target_attrs and
+  alias artifacts are unchanged.
+
 ## [3.3.0] - 2026-12-15
 
 - `ethnicity`: static allowed value `Not Available` (`NCIT:C126101`) added,
