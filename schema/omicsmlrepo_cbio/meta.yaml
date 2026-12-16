@@ -6,7 +6,7 @@
 # roots narrowed; minor = a field, allowed value or root added, a missing term
 # ID filled in; patch = descriptions and typos that change no value.
 schema: omicsmlrepo_cbio
-version: "3.0.0"
+version: "3.1.0"
 date: "2026-12-15"
 description: "cBioPortal harmonized metadata (OmicsMLRepo data dictionary)"
 tables:

@@ -7,6 +7,18 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [3.1.0] - 2026-12-15
+
+- `treatment_name`: dynamic root `NCIT:C41132` (`None`, property `descendant`)
+  added alongside the therapy roots, so "no treatment given" is expressible.
+  As with `body_site` (1.2.0), `NCIT:C41132` has no descendants and
+  contributes only the root term itself; the corpus builder
+  (`include_root=True`) includes it, while the emitted LinkML
+  `reachable_from` reaches only descendants. The therapy roots
+  (`NCIT:C1909|NCIT:C25218`) and `descendant` property are unchanged.
+- LinkML and allowed-values artifacts rebuilt; target_attrs and alias
+  artifacts are unchanged.
+
 ## [3.0.0] - 2026-12-15
 
 **Breaking.** One field renamed; one free-text field closed to an enum.

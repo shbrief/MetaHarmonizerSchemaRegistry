@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 3.0.0
+version: 3.1.0
 last_updated_on: '2026-12-15'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -269,7 +269,7 @@ slots:
     range: treatment_name_enum
     multivalued: true
     comments:
-    - 'Values should be descendants of: NCIT:C1909, NCIT:C25218'
+    - 'Values should be descendants of: NCIT:C1909, NCIT:C25218, NCIT:C41132'
   treatment_notes:
     description: miscellaneous treatment information that does not fit into the other
       categories
@@ -709,6 +709,13 @@ enums:
         source_ontology: obo:ncit
         source_nodes:
         - NCIT:C25218
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C41132
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
