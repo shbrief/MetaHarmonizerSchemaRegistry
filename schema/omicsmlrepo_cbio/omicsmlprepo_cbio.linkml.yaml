@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 2.1.0
+version: 3.0.0
 last_updated_on: '2026-12-15'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -32,7 +32,7 @@ classes:
     - curation_id
     - disease_type
     - ethnicity
-    - histological_subtype
+    - histology
     - location
     - metastatic_site
     - molecular_subtype
@@ -148,11 +148,14 @@ slots:
     range: ethnicity_enum
     comments:
     - 'Values should be descendants of: HANCESTRO:0601'
-  histological_subtype:
-    description: .nan
-    range: histological_subtype_enum
+  histology:
+    description: 'Microscopic (morphologic) classification of the tumor/tissue: morphology-based
+      neoplasm diagnoses (e.g. adenocarcinoma, squamous cell carcinoma) and disease
+      morphology qualifiers (e.g. papillary, diffuse)'
+    range: histology_enum
+    multivalued: true
     comments:
-    - 'Values should be descendants of: NCIT:C28099'
+    - 'Values should be descendants of: NCIT:C28099, NCIT:C4741'
   location:
     description: Location (more specific than 'country') where subject lives and/or
       data was collected
@@ -279,7 +282,7 @@ slots:
     multivalued: true
   treatment_reason:
     description: stated purpose/goal of treatment; can be a specific treatment phase
-    range: string
+    range: treatment_reason_enum
     multivalued: true
   treatment_start:
     description: Treatment start date/time
@@ -402,6 +405,9 @@ enums:
         - rdfs:subClassOf
         is_direct: false
         include_self: true
+    permissible_values:
+      Circulating Tumor Cell:
+        meaning: NCIT:C63797
   cancer_type_enum:
     include:
     - reachable_from:
@@ -483,18 +489,27 @@ enums:
         - rdfs:subClassOf
         is_direct: false
     permissible_values:
+      Hispanic or Latino:
+        meaning: NCIT:C17459
       Not Hispanic or Latino:
         meaning: NCIT:C41222
       Unknown:
         meaning: NCIT:C17998
       Not Otherwise Specified:
         meaning: NCIT:C19594
-  histological_subtype_enum:
+  histology_enum:
     include:
     - reachable_from:
         source_ontology: obo:ncit
         source_nodes:
         - NCIT:C28099
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    - reachable_from:
+        source_ontology: obo:ncit
+        source_nodes:
+        - NCIT:C4741
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
@@ -697,6 +712,16 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+  treatment_reason_enum:
+    permissible_values:
+      Neoadjuvant:
+        meaning: NCIT:C15665
+      Adjuvant:
+        meaning: NCIT:C15675
+      Palliative:
+        meaning: NCIT:C15292
+      Curative:
+        meaning: NCIT:C185614
   treatment_type_enum:
     include:
     - reachable_from:

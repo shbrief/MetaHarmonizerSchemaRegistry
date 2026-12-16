@@ -228,7 +228,7 @@
    "Hemophagocytic Lymphohistiocytosis",
    "Neurocutaneous melanocytosis"
   ],
-  "histological_subtype": [
+  "histology": [
    "Tumor Free",
    "With Tumor",
    "Papillary",

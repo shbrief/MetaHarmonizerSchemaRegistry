@@ -7,6 +7,61 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [3.0.0] - 2026-12-15
+
+**Breaking.** One field renamed; one free-text field closed to an enum.
+
+- `treatment_reason`: corpus type set to `static_enum` (was free text, no
+  `corpus.type`), closing the field to four treatment-intent values:
+  `Neoadjuvant` (`NCIT:C15665`, Neoadjuvant Therapy), `Adjuvant`
+  (`NCIT:C15675`, Adjuvant Therapy), `Palliative` (`NCIT:C15292`, Palliative
+  Therapy) and `Curative` (`NCIT:C185614`, Curative Therapy). Labels are the
+  bare intent words, as in GDC's `treatment_intent_type`, not NCIt's
+  "... Therapy" preferred names. Breaking because previously any string
+  validated; description is unchanged.
+- `histological_subtype` renamed to `histology`. With the root widening below,
+  the field now holds full morphologic diagnoses, not only qualifiers of one,
+  so the `_subtype` name no longer fits; `histology` also matches cBioPortal's
+  own attribute naming (`HISTOLOGY`). Alias rows and the
+  `_value_examples.json` key follow the rename, and two hand-added alias rows
+  (`histological_subtype`, `HISTOLOGICAL_SUBTYPE`) keep columns on the old
+  name landing here.
+- `histology`: dynamic root `NCIT:C4741` (Neoplasm by Morphology, property
+  `descendant`) added alongside `NCIT:C28099` (Disease Morphology Qualifier).
+  This partially reverses 0.3.0, which cut the field to C28099 alone and
+  assigned C4741's branch to `cancer_type`/`cancer_type_detailed`: real
+  histology columns are dominated by morphology-based diagnoses
+  ("Adenocarcinoma", "Squamous Cell Carcinoma"), which C28099's 219
+  qualifier terms cannot express — of the 205 NCIt IDs on "Histological" rows
+  of the curated subtype map, 0.3.0's root covered only 90. The overlap with
+  the `cancer_type`/`cancer_type_detailed` corpora (C4741 is a child of their
+  root `NCIT:C3262`) is accepted as semantically real: morphology terms
+  legitimately belong to both, and attribute-level mapping disambiguates by
+  column name, as it already must between `cancer_type` and
+  `cancer_type_detailed` themselves.
+- `histology`: description filled in (was `NA`) and the field is now
+  multi-valued (delimiter `<;>`, matching `cancer_type`) for mixed
+  histologies.
+- LinkML, target_attrs and allowed-values artifacts rebuilt.
+
+Downstream files still on the old name (update separately): the
+`MetaHarmonizer_Test_Data` gold standard and curated dicts; the schema/gold
+divergence noted since 1.0.0 now also covers `histological_subtype` queries.
+
+## [2.2.0] - 2026-12-15
+
+- `ethnicity`: static allowed value `Hispanic or Latino` (`NCIT:C17459`)
+  added, completing the pair with `Not Hispanic or Latino` (`NCIT:C41222`).
+  Like the other statics, the `HANCESTRO:0601` descendant branch carries no
+  Hispanic/Latino term. Dynamic root and property are unchanged.
+- `body_site`: corpus type widened from `dynamic_enum` to
+  `dynamic_enum|static_enum`, adding the static allowed value
+  `Circulating Tumor Cell` (`NCIT:C63797`, NCIt's canonical singular label)
+  for liquid-biopsy-style records. The term sits under Abnormal Cell →
+  Neoplastic Cell, outside every anatomy root, so it cannot be reached
+  dynamically. Roots, property and excludes are unchanged.
+- LinkML and allowed-values artifacts rebuilt.
+
 ## [2.1.0] - 2026-12-15
 
 - New field `ethnicity`, `dynamic_enum|static_enum`: dynamic root

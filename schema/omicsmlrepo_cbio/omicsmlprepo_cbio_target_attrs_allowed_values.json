@@ -36,6 +36,7 @@
     "Greater Middle Eastern (Middle Eastern or North African or Persian);European Ancestry"
   ],
   "body_site": [
+    "Circulating Tumor Cell",
     "Lung",
     "Breast",
     "Prostate Gland",
@@ -221,11 +222,12 @@
     "Serbia"
   ],
   "ethnicity": [
+    "Hispanic or Latino",
     "Not Hispanic or Latino",
     "Unknown",
     "Not Otherwise Specified"
   ],
-  "histological_subtype": [
+  "histology": [
     "Tumor Free",
     "With Tumor",
     "Papillary",
@@ -465,6 +467,12 @@
     "Prednisone",
     "Irinotecan",
     "Hydroxyurea"
+  ],
+  "treatment_reason": [
+    "Neoadjuvant",
+    "Adjuvant",
+    "Palliative",
+    "Curative"
   ],
   "treatment_type": [
     "Chemotherapy",
