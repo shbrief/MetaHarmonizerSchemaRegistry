@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 3.2.0
+version: 3.3.0
 last_updated_on: '2026-12-15'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -499,6 +499,8 @@ enums:
         meaning: NCIT:C17998
       Not Otherwise Specified:
         meaning: NCIT:C19594
+      Not Available:
+        meaning: NCIT:C126101
   histology_enum:
     include:
     - reachable_from:

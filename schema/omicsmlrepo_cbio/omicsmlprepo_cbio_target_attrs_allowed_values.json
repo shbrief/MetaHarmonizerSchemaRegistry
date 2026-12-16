@@ -226,7 +226,8 @@
     "Hispanic or Latino",
     "Not Hispanic or Latino",
     "Unknown",
-    "Not Otherwise Specified"
+    "Not Otherwise Specified",
+    "Not Available"
   ],
   "histology": [
     "Tumor Free",
