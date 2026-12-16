@@ -12,6 +12,7 @@ cancer_type_detailed,no
 country,no
 curation_id,no
 disease_type,no
+ethnicity,no
 histological_subtype,no
 location,no
 metastatic_site,no

@@ -7,6 +7,18 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [2.1.0] - 2026-12-15
+
+- New field `ethnicity`, `dynamic_enum|static_enum`: dynamic root
+  `HANCESTRO:0601` (`ethnicity label`, property `descendant`; 464 terms in
+  HANCESTRO 2025-10-14) plus the static allowed values
+  `Not Hispanic or Latino` (`NCIT:C41222`), `Unknown` (`NCIT:C17998`) and
+  `Not Otherwise Specified` (`NCIT:C19594`), none of which HANCESTRO's
+  ethnicity branch carries as a term. No excludes.
+- LinkML and target_attrs artifacts rebuilt (44 fields) and
+  `Not Hispanic or Latino` added to the allowed-values JSON. The alias dict
+  was not regenerated: the new field has no alias rows yet.
+
 ## [2.0.0] - 2026-12-15
 
 - `sample_type`: static enum trimmed from 13 to 9 values. Removed

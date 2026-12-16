@@ -220,6 +220,11 @@
     "Philippines",
     "Serbia"
   ],
+  "ethnicity": [
+    "Not Hispanic or Latino",
+    "Unknown",
+    "Not Otherwise Specified"
+  ],
   "histological_subtype": [
     "Tumor Free",
     "With Tumor",

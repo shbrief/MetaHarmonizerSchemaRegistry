@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 2.0.0
+version: 2.1.0
 last_updated_on: '2026-12-15'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -31,6 +31,7 @@ classes:
     - country
     - curation_id
     - disease_type
+    - ethnicity
     - histological_subtype
     - location
     - metastatic_site
@@ -140,6 +141,13 @@ slots:
     multivalued: true
     comments:
     - 'Values should be descendants of: NCIT:C2991, NCIT:C100104, NCIT:C36278, MONDO:0000001'
+  ethnicity:
+    description: Population descriptor defined in terms of cultural, religious, tribal
+      or other social similarities, excluding geography-based descriptors (descendants
+      of HANCESTRO:0601)
+    range: ethnicity_enum
+    comments:
+    - 'Values should be descendants of: HANCESTRO:0601'
   histological_subtype:
     description: .nan
     range: histological_subtype_enum
@@ -465,6 +473,22 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+  ethnicity_enum:
+    include:
+    - reachable_from:
+        source_ontology: obo:hancestro
+        source_nodes:
+        - HANCESTRO:0601
+        relationship_types:
+        - rdfs:subClassOf
+        is_direct: false
+    permissible_values:
+      Not Hispanic or Latino:
+        meaning: NCIT:C41222
+      Unknown:
+        meaning: NCIT:C17998
+      Not Otherwise Specified:
+        meaning: NCIT:C19594
   histological_subtype_enum:
     include:
     - reachable_from:
