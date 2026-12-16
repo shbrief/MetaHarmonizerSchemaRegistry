@@ -57,9 +57,12 @@ source values are copied into the output without ontology mapping.
   ```
   col.name, col.class, unique, required, scope, unit.of, value.of,
   propagate.study.value, multiplevalues, delimiter, separator, description,
-  corpus.type, allowedvalues, static.enum, dynamic.enum, dynamic.enum.property,
-  dynamic.enum.exclude
+  corpus.type, dynamic.enum, dynamic.enum.property, dynamic.enum.exclude,
+  allowedvalues, static.enum
   ```
+
+  The wide list columns (`allowedvalues`, `static.enum`) come last so the
+  table stays readable in a spreadsheet or diff.
 
   `scope`, `unit.of`, `value.of`, `propagate.study.value` and
   `dynamic.enum.exclude` are optional. `Rscript scripts/format_schema.R` puts the

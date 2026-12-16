@@ -75,8 +75,9 @@ from pathlib import Path
 CANONICAL = [
     "col.name", "col.class", "unique", "required", "scope", "unit.of",
     "value.of", "propagate.study.value", "multiplevalues", "delimiter", "separator",
-    "description", "corpus.type", "allowedvalues", "static.enum",
+    "description", "corpus.type",
     "dynamic.enum", "dynamic.enum.label", "dynamic.enum.property", "dynamic.enum.exclude",
+    "allowedvalues", "static.enum",
 ]
 OPTIONAL = {"scope", "unit.of", "value.of", "propagate.study.value",
             "dynamic.enum.label", "dynamic.enum.exclude"}
