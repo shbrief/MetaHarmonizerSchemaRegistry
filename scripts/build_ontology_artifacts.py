@@ -53,19 +53,22 @@ from metaharmonizer.knowledge_db.combined_corpus_builder import (
 
 
 def read_schema(path: str) -> pd.DataFrame:
-    """Read a registry schema table.
+    """Read a registry schema table, resolving its ``@static_values`` sidecar.
 
     Schema tables are comma-separated CSV (R ``write.csv()``). Files in the
     legacy ``write.table()`` layout (space-separated, quoted) are still read,
     so an un-migrated copy keeps working.
     """
+    from schema_sidecar import resolve_dataframe
+
     with open(path, encoding="utf-8") as fh:
         header = fh.readline()
     sep = "," if re.match(r'^\s*"?[^",]*"?\s*,', header) else " "
-    return pd.read_csv(
+    df = pd.read_csv(
         path, sep=sep, quotechar='"', skipinitialspace=True,
         keep_default_na=True, na_values=["NA"],
     )
+    return resolve_dataframe(df, path)
 
 
 def merge_icdo_aliases(onto_terms: dict[str, dict], icdo_path: Path) -> None:

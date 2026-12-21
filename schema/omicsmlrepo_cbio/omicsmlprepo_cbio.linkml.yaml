@@ -1,7 +1,7 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 3.4.0
-last_updated_on: '2026-12-16'
+version: 4.0.0
+last_updated_on: '2026-12-20'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -305,8 +305,8 @@ slots:
     range: tumor_staging_ajcc_enum
   tumor_staging_tnm:
     description: Tumor-node-metastasis (TNM) tumor staging system (tumor staging)
-      (SNOMED:254293002).A system to describe the amount and spread of cancer in a
-      patient's body
+      (EFO:0004925).A system to describe the amount and spread of cancer in a patient's
+      body
     range: string
     pattern: T[X1-4]N[X0-3]M[X0-1]|pTis|Tis
   vital_status:

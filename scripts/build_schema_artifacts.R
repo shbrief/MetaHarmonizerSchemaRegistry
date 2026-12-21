@@ -91,13 +91,67 @@ is_enum_corpus_type <- function(ct) {
 # column names (col.name, col.class, ...) intact.
 read_schema <- function(path) {
   header <- readLines(path, n = 1L, warn = FALSE)
-  if (grepl('^\\s*"?[^",]*"?\\s*,', header)) {
+  dict <- if (grepl('^\\s*"?[^",]*"?\\s*,', header)) {
     read.csv(path, stringsAsFactors = FALSE, na.strings = "NA",
              check.names = FALSE)
   } else {
     read.table(path, header = TRUE, stringsAsFactors = FALSE,
                na.strings = "NA", check.names = FALSE)
   }
+  resolve_static_values(dict, path)
+}
+
+# ---- @static_values sidecar (docs/target_schema.md §5) ----------------------
+# A long closed list may live in <stem>_static_values.csv next to the table
+# (col.name,label,id — one value per row), with the sentinel "@static_values"
+# in the table's allowedvalues (and static.enum, when the labels carry IDs).
+# Resolving joins the sidecar rows back into the usual "|" lists, in file
+# order, so everything downstream sees the table as if the lists were inline.
+# Mirrors scripts/schema_sidecar.py (the Python builders' resolver).
+STATIC_VALUES_SENTINEL <- "@static_values"
+
+resolve_static_values <- function(dict, input) {
+  hit_av <- !is.na(dict$allowedvalues) & dict$allowedvalues == STATIC_VALUES_SENTINEL
+  hit_se <- !is.na(dict$static.enum) & dict$static.enum == STATIC_VALUES_SENTINEL
+  sidecar <- file.path(dirname(input),
+                       sub("(_schema)?\\.csv$", "_static_values.csv", basename(input)))
+  if (!any(hit_av | hit_se)) {
+    if (file.exists(sidecar))
+      stop(basename(sidecar), " exists but no cell in ", basename(input),
+           " is ", STATIC_VALUES_SENTINEL, " (orphan sidecar)")
+    return(dict)
+  }
+  if (any(hit_se & !hit_av))
+    stop("static.enum is ", STATIC_VALUES_SENTINEL, " but allowedvalues is not, for: ",
+         paste(dict$col.name[hit_se & !hit_av], collapse = ", "))
+  if (!file.exists(sidecar))
+    stop(STATIC_VALUES_SENTINEL, " in ", basename(input), " but ",
+         basename(sidecar), " does not exist")
+  sv <- read.csv(sidecar, stringsAsFactors = FALSE, check.names = FALSE,
+                 colClasses = "character", na.strings = character(0))
+  if (!identical(names(sv), c("col.name", "label", "id")))
+    stop(basename(sidecar), ": columns must be exactly col.name,label,id")
+  for (i in which(hit_av | hit_se)) {
+    field <- dict$col.name[i]
+    rows <- sv[sv$col.name == field, , drop = FALSE]
+    if (!nrow(rows))
+      stop(field, ": marked ", STATIC_VALUES_SENTINEL, " but ",
+           basename(sidecar), " has no rows for it")
+    if (anyDuplicated(rows$label))
+      stop(field, ": duplicate label(s) in ", basename(sidecar), ": ",
+           paste(unique(rows$label[duplicated(rows$label)]), collapse = ", "))
+    if (hit_av[i]) dict$allowedvalues[i] <- paste(rows$label, collapse = "|")
+    if (hit_se[i]) {
+      ids <- ifelse(rows$id %in% c("", "NA"), "NA", rows$id)
+      dict$static.enum[i] <- if (all(ids == "NA")) NA_character_
+                             else paste(ids, collapse = "|")
+    }
+  }
+  orphan <- setdiff(unique(sv$col.name), dict$col.name[hit_av | hit_se])
+  if (length(orphan))
+    stop(basename(sidecar), " has rows for field(s) whose cells are not ",
+         STATIC_VALUES_SENTINEL, ": ", paste(orphan, collapse = ", "))
+  dict
 }
 
 # ---- schema metadata (meta.yaml next to the table) --------------------------

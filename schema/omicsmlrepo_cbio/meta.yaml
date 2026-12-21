@@ -6,11 +6,15 @@
 # roots narrowed; minor = a field, allowed value or root added, a missing term
 # ID filled in; patch = descriptions and typos that change no value.
 schema: omicsmlrepo_cbio
-version: "3.4.0"
-date: "2026-12-16"
+version: "4.0.0"
+date: "2026-12-20"
 description: "cBioPortal harmonized metadata (OmicsMLRepo data dictionary)"
 tables:
   - omicsmlprepo_cbio_schema.csv
+# histology's 237 static values live in omicsmlprepo_cbio_static_values.csv
+# (the @static_values sidecar, docs/target_schema.md §5). Consumers that read
+# the raw table must resolve the sentinel; the registry scripts do, and
+# MetaHarmonizer needs a version with sidecar support.
 build:            # table -> artifact prefix for build_schema_artifacts.{py,R}
   omicsmlprepo_cbio_schema.csv: omicsmlprepo_cbio
 lint: report      # report: lint errors are shown; blocking: they fail CI

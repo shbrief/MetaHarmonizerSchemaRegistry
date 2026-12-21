@@ -57,6 +57,15 @@ Flags (identical in both): `--input`, `--outdir` (default: dir of `--input`),
   `corpus.type` contains an enum token (`static_enum`, `custom_enum`, `binary`) —
   including compound types like `dynamic_enum|static_enum`; its `allowedvalues`
   are split on `|`.
+- **`@static_values` sidecar.** A field whose cells hold the sentinel
+  `@static_values` gets its label/ID lists from
+  `<prefix>_static_values.csv` next to the table
+  ([docs/target_schema.md §5](../docs/target_schema.md#5-closed-value-lists-allowedvalues-staticenum)).
+  Every schema-reading script here resolves the sentinel before doing anything
+  else (Python via `scripts/schema_sidecar.py`, R via
+  `resolve_static_values()` in `build_schema_artifacts.R`), so the artifacts
+  are identical to an inline table's. A sentinel without sidecar rows, or
+  sidecar rows without a sentinel, is a hard error.
 - **ICD-O-3 aliases** (Python only, network). `--icdo-mapping <TSV path or URL>`
   writes `<prefix>_icdo_aliases.json` next to `--input` from an NCI EVS
   "ICD-O-3 ↔ NCIt" mapping file (e.g.
@@ -194,6 +203,9 @@ pair with labels, and the data delimiter (`;` or `<;>`).
 - `custom_enum` lists are non-ontology by design; a term ID there is an error.
 - Retired `corpus.type` tokens (`binary`, `integer`, `numeric`, `character`) are
   reported together with their replacement.
+- The `@static_values` sidecar is resolved before all other checks; a sentinel
+  without sidecar rows, orphan sidecar rows, and duplicate sidecar labels are
+  errors, and an inline list of 20+ labels gets a hint to externalize.
 
 When `metaharmonizer` is importable (for example with
 `PYTHONPATH=~/OmicsMLRepo/MetaHarmonizer/src`), each table is also parsed with

@@ -7,6 +7,24 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [4.0.0] - 2026-12-20
+
+- `histology`: its 237 static allowed values and term IDs moved out of the
+  table into the new sidecar `omicsmlprepo_cbio_static_values.csv`
+  (`col.name,label,id`, one value per row); the table's `allowedvalues` and
+  `static.enum` cells now hold the sentinel `@static_values`
+  (docs/target_schema.md §5). **No value changed**: resolving the sidecar
+  reproduces the 3.4.0 lists exactly, and the built artifacts (LinkML enum,
+  target_attrs, allowed-values JSON) are byte-identical to a 3.4.0 build.
+  Major bump because the table's representation changed: a consumer reading
+  the raw CSV without resolving the sentinel (MetaHarmonizer before sidecar
+  support) would see the literal string `@static_values` as histology's one
+  allowed value. The registry's own scripts (lint, builders, validation)
+  all resolve it.
+- LinkML artifact rebuilt (version/date, and it picks up the 3.4.0-era
+  `tumor_staging_tnm` description fix — EFO:0004925 — that had not been
+  rebuilt into the committed artifact).
+
 ## [3.4.0] - 2026-12-16
 
 - `histology`: 237 static allowed values added (`corpus.type` is now

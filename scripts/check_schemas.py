@@ -105,9 +105,12 @@ def check_parse(d: Path, meta: dict, rep: Report) -> None:
     except ImportError:
         rep.note("metaharmonizer not importable; read_schema_table() check skipped")
         return
+    from schema_sidecar import resolve_for_metaharmonizer
     for t in meta["tables"]:
         try:
-            n = len(read_schema_table(str(d / t)))
+            # MetaHarmonizer does not resolve the @static_values sidecar
+            # itself (yet): hand it the resolved table.
+            n = len(read_schema_table(resolve_for_metaharmonizer(str(d / t))))
             rep.ok(f"read_schema_table({t}): {n} fields")
         except Exception as e:  # noqa: BLE001 - any parse failure is a failure
             rep.fail(f"read_schema_table({t}) raised {type(e).__name__}: {e}")

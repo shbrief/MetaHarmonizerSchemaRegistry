@@ -253,6 +253,31 @@ dna_extraction_kit,custom_enum,PSP Spin Stool DNA Plus Kit|PowerSoil DNA Isolati
    `T[X1-4]N[X0-3]M[X0-1]` are for validation; MetaHarmonizer does not match
    values against them.
 
+**Long lists: the `@static_values` sidecar.** Two parallel `|` lists become
+unreadable and undiffable past a few dozen values (cbio's `histology` carries
+237 pairs). Such a list may move to a sidecar table next to the schema table,
+named after it (`<prefix>_schema.csv` → `<prefix>_static_values.csv`), with
+exactly the columns `col.name,label,id` and one value per row:
+
+```csv
+col.name,label,id
+histology,"Adenocarcinoma, NOS",NCIT:C2852
+histology,"Squamous Cell Carcinoma, NOS",NCIT:C2929
+```
+
+In the schema table, put the sentinel `@static_values` in the field's
+`allowedvalues` cell — and in `static.enum` too when the labels carry IDs
+(leave `static.enum` `NA` and the sidecar's `id` column empty for a
+`custom_enum` list). Resolving the sentinel joins the sidecar rows back into
+the usual `|` lists in file order, so rules 1–5 above apply unchanged to the
+resolved lists; the label–ID pairing is per row, which makes the
+misaligned-parallel-lists mistake impossible. One sidecar serves every
+externalized field of its table, keyed by `col.name`. The registry scripts
+(lint, both builders, validation) resolve the sentinel; the lint errors on a
+sentinel without sidecar rows, orphan sidecar rows, and duplicate labels, and
+hints when an inline list reaches 20 values. Keep short lists inline — the
+sidecar is for lists too long to read as a cell.
+
 **MetaHarmonizer support.** `harmonize()` (`schema_vocab`) and
 `CombinedCorpusBuilder` read these columns with one parser,
 `metaharmonizer.schema_cells`, which follows this section: `corpus.type`
@@ -263,6 +288,12 @@ PR #108 (`feat/schema-table-corpora`). Older versions drop `custom_enum` lists
 and compound-row IDs, and drop all IDs of a field that has an empty slot; the
 lint reports those rows as "MetaHarmonizer drops this list" when run against
 such a version.
+**MetaHarmonizer does not resolve the `@static_values` sidecar yet**: given
+the raw table it would read the sentinel as a single allowed label. Until
+`read_schema_table()` learns the sidecar, resolve before handing it the table
+(the lint and `check_schemas.py` do this via `scripts/schema_sidecar.py`'s
+`resolve_for_metaharmonizer()`), and treat a sidecar-using schema version as
+requiring a MetaHarmonizer release with sidecar support.
 
 ---
 
@@ -391,6 +422,8 @@ vocabulary resolved to no terms (these become passthrough fields).
 - [ ] Numeric, ID, date and free-text fields have **no** roots
 - [ ] `static_enum` lists have `static.enum` IDs in the same length and order;
       `custom_enum` lists have `static.enum = NA`
+- [ ] Long lists (20+ values) are in `<prefix>_static_values.csv` with
+      `@static_values` in the table's cells (§5)
 - [ ] Patterns are in `regexp` rows
 - [ ] `description` is filled in
 - [ ] `scripts/lint_schema.py` passes, and `read_schema_table()` output looks right
@@ -409,7 +442,7 @@ any change to a table:
 
    | Bump | When |
    |---|---|
-   | Major | A field removed or renamed, an allowed value removed, `col.class` changed, a field made required, roots narrowed |
+   | Major | A field removed or renamed, an allowed value removed, `col.class` changed, a field made required, roots narrowed; a representation change that older raw-table readers misparse (e.g. moving a list to the `@static_values` sidecar, §5) |
    | Minor | A field, allowed value or root added; a missing term ID filled in |
    | Patch | Descriptions and typos that change no value |
 

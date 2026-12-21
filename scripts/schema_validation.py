@@ -69,11 +69,14 @@ def read_schema(path: str) -> dict:
     Mirrors OmicsMLRepoCuration::tableToYamlSchema: `allowedvalues` is split into
     an enum list when `corpus.type` is static/custom/binary, else kept as a regex.
     """
+    from schema_sidecar import resolve_dataframe
+
     with open(path, encoding="utf-8") as fh:
         header = fh.readline()
     sep = "," if re.match(r'^\s*"?[^",]*"?\s*,', header) else " "
     df = pd.read_csv(path, sep=sep, quotechar='"', skipinitialspace=True,
                      keep_default_na=True, na_values=["NA"])
+    df = resolve_dataframe(df, path)
     schema: dict = {}
     for _, row in df.iterrows():
         corpus = None if _isna(row.get("corpus.type")) else str(row["corpus.type"])

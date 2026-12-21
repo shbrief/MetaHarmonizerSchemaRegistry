@@ -26,6 +26,13 @@ The conventions (see docs/target_schema.md for the full guide):
   ``NA``.
   A ``static_enum`` row may also list IDs with ``allowedvalues`` left ``NA``;
   the labels then come from the ontology.
+* ``@static_values`` sidecar: a long closed list may live in
+  ``<stem>_static_values.csv`` next to the table (``col.name,label,id``, one
+  value per row), with the sentinel ``@static_values`` in ``allowedvalues``
+  (and in ``static.enum`` when the labels carry IDs). The lint resolves the
+  sentinel before all other checks and flags a sentinel without sidecar rows,
+  orphan sidecar rows, duplicate labels, and malformed sidecar files. An
+  inline list of 20+ labels gets a hint to externalize.
 * ``dynamic.enum``: a ``|`` list of upper-case CURIEs, set exactly when the
   field is ``dynamic_enum``. ``dynamic.enum.property`` is ``descendant`` or
   ``children``.
@@ -70,6 +77,8 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+import schema_sidecar
 
 # Canonical column order. OPTIONAL columns may be absent; all others are required.
 CANONICAL = [
@@ -180,7 +189,7 @@ def check_header(rep: Report, cols: list[str]):
         rep.warn("header", "columns are not in canonical order: " + ", ".join(expected))
 
 
-def check_row(rep: Report, r: dict, seen: set):
+def check_row(rep: Report, r: dict, seen: set, externalized: set = frozenset()):
     name = (r.get("col.name") or "").strip()
     w = f"{name or '<empty col.name>'}"
     if is_na(name):
@@ -256,6 +265,11 @@ def check_row(rep: Report, r: dict, seen: set):
                     rep.warn(w, f"allowedvalues {av[:60]!r} has ';' but no '|' — a ';'-separated list? Use '|'")
                 if len(set(labels)) != len(labels):
                     rep.warn(w, "allowedvalues has duplicate labels")
+                if (name not in externalized
+                        and len(labels) >= schema_sidecar.EXTERNALIZE_HINT):
+                    rep.warn(w, f"{len(labels)} labels inline — consider moving "
+                                f"them to the {schema_sidecar.SENTINEL} sidecar "
+                                "(docs/target_schema.md §5)")
         elif "regexp" in types:
             if is_na(av):
                 rep.err(w, "regexp field has no pattern in allowedvalues")
@@ -374,11 +388,19 @@ def check_links(rep: Report, rows: list[dict]):
                                   "parallel lists need the same")
 
 
-def check_metaharmonizer(rep: Report, path: str, rows: list[dict]):
+def check_metaharmonizer(rep: Report, path: str, rows: list[dict],
+                         cols: list[str], externalized: set):
     try:
         from metaharmonizer.schema_vocab import read_schema_table
     except Exception:
         return False
+    # MetaHarmonizer does not resolve the @static_values sentinel itself (yet):
+    # hand it the resolved rows as the DataFrame it would otherwise read.
+    if externalized:
+        import pandas as pd
+        src = pd.DataFrame(rows, columns=cols).fillna("")
+    else:
+        src = path
     log = logging.getLogger("metaharmonizer")
     buf = io.StringIO()
     h = logging.StreamHandler(buf)
@@ -386,7 +408,7 @@ def check_metaharmonizer(rep: Report, path: str, rows: list[dict]):
     root = logging.getLogger()
     root.addHandler(h)
     try:
-        vocab = read_schema_table(path)
+        vocab = read_schema_table(src)
     except Exception as e:
         rep.err("metaharmonizer", f"read_schema_table() failed: {e}")
         return True
@@ -441,11 +463,16 @@ def lint(path: str, online: bool) -> Report:
         return rep
     cols, rows = got
     check_header(rep, cols)
+    # Resolve the @static_values sidecar first, so every later check sees the
+    # table as consumers do (inline lists).
+    externalized, sidecar_errors = schema_sidecar.resolve_rows(rows, path)
+    for where, msg in sidecar_errors:
+        rep.err(where, msg)
     seen: set = set()
     for r in rows:
-        check_row(rep, r, seen)
+        check_row(rep, r, seen, externalized)
     check_links(rep, rows)
-    if not check_metaharmonizer(rep, path, rows):
+    if not check_metaharmonizer(rep, path, rows, cols, externalized):
         rep.warn("metaharmonizer", "not importable; skipped the read_schema_table() check")
     if online:
         check_online(rep, rows)
