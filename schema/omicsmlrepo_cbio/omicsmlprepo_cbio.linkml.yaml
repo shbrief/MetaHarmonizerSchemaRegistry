@@ -1,7 +1,7 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 4.0.0
-last_updated_on: '2026-12-20'
+version: 5.0.0
+last_updated_on: '2026-12-22'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -25,7 +25,7 @@ classes:
     - age_group
     - ancestry
     - ancestry_details
-    - body_site
+    - primary_site
     - cancer_type
     - cancer_type_detailed
     - country
@@ -37,15 +37,15 @@ classes:
     - metastatic_site
     - molecular_subtype
     - oncotree_code
-    - patientId
+    - patient_id
     - sample_count
     - sample_type
-    - sampleId
+    - sample_id
     - sex
     - smoker
     - specimen_type
     - study_design
-    - studyId
+    - study_id
     - target_condition
     - treatment_dose
     - treatment_duration
@@ -59,8 +59,19 @@ classes:
     - treatment_start
     - treatment_status
     - treatment_type
-    - tumor_staging_ajcc
-    - tumor_staging_tnm
+    - staging_system
+    - ajcc_staging_edition
+    - ajcc_clinical_stage_context
+    - ajcc_clinical_tnm_t
+    - ajcc_clinical_tnm_n
+    - ajcc_clinical_tnm_m
+    - ajcc_clinical_stage_group
+    - ajcc_pathologic_stage_context
+    - ajcc_pathologic_tnm_t
+    - ajcc_pathologic_tnm_n
+    - ajcc_pathologic_tnm_m
+    - ajcc_pathologic_stage_group
+    - stage_missing_reason
     - vital_status
 slots:
   age_at_death:
@@ -99,11 +110,11 @@ slots:
     multivalued: true
     comments:
     - 'Values should be descendants of: HANCESTRO:0004'
-  body_site:
+  primary_site:
     description: Named locations of or within the body. The anatomical location(s)
       affected by the patient's disease/condition/cancer, often the site from which
       the sample was derived
-    range: body_site_enum
+    range: primary_site_enum
     multivalued: true
     comments:
     - 'Values should be descendants of: NCIT:C12219, NCIT:C13442, NCIT:C73706, NCIT:C17998,
@@ -176,7 +187,7 @@ slots:
     description: A unique identifier assigned to a specific cancer type within the
       open-source OncoTree classification system.
     range: string
-  patientId:
+  patient_id:
     description: Subject identifier
     range: string
     required: true
@@ -188,7 +199,7 @@ slots:
     description: 'Neoplastic status of the sample with respect to the disease course:
       primary, metastatic, recurrent/relapse, localized, or benign'
     range: sample_type_enum
-  sampleId:
+  sample_id:
     description: Sample identifier
     range: string
     required: true
@@ -225,7 +236,7 @@ slots:
       etc.'
     range: string
     multivalued: true
-  studyId:
+  study_id:
     description: Dataset name
     range: string
     required: true
@@ -299,16 +310,54 @@ slots:
     multivalued: true
     comments:
     - 'Values should be descendants of: NCIT:C1909, NCIT:C25218'
-  tumor_staging_ajcc:
-    description: American Joint Committee on Cancer (tumor staging) (SNOMED:258236004).
-      A system to describe the amount and spread of cancer in a patient's body
-    range: tumor_staging_ajcc_enum
-  tumor_staging_tnm:
-    description: Tumor-node-metastasis (TNM) tumor staging system (tumor staging)
-      (EFO:0004925).A system to describe the amount and spread of cancer in a patient's
-      body
-    range: string
-    pattern: T[X1-4]N[X0-3]M[X0-1]|pTis|Tis
+  staging_system:
+    description: Cancer staging classification system applied (e.g., AJCC, UICC, FIGO,
+      INRG, Ann Arbor).
+    range: staging_system_enum
+  ajcc_staging_edition:
+    description: Version or edition of the AJCC Cancer Staging Manual applied.
+    range: ajcc_staging_edition_enum
+  ajcc_clinical_stage_context:
+    description: Timing and assessment basis of the tumor staging for the clinical
+      samples
+    range: ajcc_clinical_stage_context_enum
+  ajcc_clinical_tnm_t:
+    description: Atomic primary tumor (T) extent category without context prefixes
+      or modifiers.
+    range: ajcc_clinical_tnm_t_enum
+  ajcc_clinical_tnm_n:
+    description: Atomic regional lymph node (N) involvement category without context
+      prefixes or modifiers.
+    range: ajcc_clinical_tnm_n_enum
+  ajcc_clinical_tnm_m:
+    description: Atomic distant metastasis (M) status category without context prefixes
+      or modifiers.
+    range: ajcc_clinical_tnm_m_enum
+  ajcc_clinical_stage_group:
+    description: Normalized prognostic overall cancer stage grouping.
+    range: ajcc_clinical_stage_group_enum
+  ajcc_pathologic_stage_context:
+    description: Timing and assessment basis of the tumor staging for the pathologic
+      sample.
+    range: ajcc_pathologic_stage_context_enum
+  ajcc_pathologic_tnm_t:
+    description: Atomic primary tumor (T) extent category without context prefixes
+      or modifiers.
+    range: ajcc_pathologic_tnm_t_enum
+  ajcc_pathologic_tnm_n:
+    description: Atomic regional lymph node (N) involvement category without context
+      prefixes or modifiers.
+    range: ajcc_pathologic_tnm_n_enum
+  ajcc_pathologic_tnm_m:
+    description: Atomic distant metastasis (M) status category without context prefixes
+      or modifiers.
+    range: ajcc_pathologic_tnm_m_enum
+  ajcc_pathologic_stage_group:
+    description: Normalized prognostic overall cancer stage grouping.
+    range: ajcc_pathologic_stage_group_enum
+  stage_missing_reason:
+    description: Standardized reason when staging values are absent or cannot be assigned.
+    range: stage_missing_reason_enum
   vital_status:
     description: Indicates whether a person is alive or deceased at a specific point
       in time.
@@ -353,7 +402,7 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
-  body_site_enum:
+  primary_site_enum:
     include:
     - reachable_from:
         source_ontology: obo:ncit
@@ -1224,19 +1273,331 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
-  tumor_staging_ajcc_enum:
+  staging_system_enum:
     permissible_values:
-      '0':
+      AJCC:
+        meaning: NCIT:C39315
+      UICC:
+        meaning: NCIT:C39434
+      FIGO:
+        meaning: NCIT:C89808
+      INRG:
+        meaning: NCIT:C133427
+      Ann Arbor:
+        meaning: NCIT:C54179
+  ajcc_staging_edition_enum:
+    permissible_values:
+      6th Edition:
+        meaning: NCIT:C186612
+      7th Edition:
+        meaning: NCIT:C125755
+      8th Edition:
+        meaning: NCIT:C146985
+      9th Version:
+        meaning: NCIT:C186613
+  ajcc_clinical_stage_context_enum:
+    permissible_values:
+      clinical:
+        meaning: NCIT:C200641
+      post_therapy_clinical:
+        meaning: NCIT:C143081
+      recurrence_clinical:
+        meaning: NCIT:C206300
+  ajcc_clinical_tnm_t_enum:
+    permissible_values:
+      TX:
+        meaning: NCIT:C48737
+      T0:
+        meaning: NCIT:C48719
+      Tis:
+        meaning: NCIT:C48738
+      T1:
+        meaning: NCIT:C48720
+      T1mi:
+        meaning: NCIT:C95805
+      T1a:
+        meaning: NCIT:C48721
+      T1b:
+        meaning: NCIT:C48722
+      T1c:
+        meaning: NCIT:C48723
+      T2:
+        meaning: NCIT:C48724
+      T2a:
+        meaning: NCIT:C48725
+      T2b:
+        meaning: NCIT:C48726
+      T2c:
+        meaning: NCIT:C48727
+      T3:
+        meaning: NCIT:C48728
+      T3a:
+        meaning: NCIT:C48729
+      T3b:
+        meaning: NCIT:C48730
+      T3c:
+        meaning: NCIT:C48731
+      T4:
+        meaning: NCIT:C48732
+      T4a:
+        meaning: NCIT:C48733
+      T4b:
+        meaning: NCIT:C48734
+      T4c:
+        meaning: NCIT:C48735
+      T4d:
+        meaning: NCIT:C48736
+  ajcc_clinical_tnm_n_enum:
+    permissible_values:
+      NX:
+        meaning: NCIT:C48718
+      N0:
+        meaning: NCIT:C48705
+      N1:
+        meaning: NCIT:C48706
+      N1mi:
+        meaning: NCIT:C95955
+      N1a:
+        meaning: NCIT:C48707
+      N1b:
+        meaning: NCIT:C48708
+      N1c:
+        meaning: NCIT:C48709
+      N2:
+        meaning: NCIT:C48786
+      N2a:
+        meaning: NCIT:C48711
+      N2b:
+        meaning: NCIT:C48712
+      N2c:
+        meaning: NCIT:C48713
+      N3:
+        meaning: NCIT:C48714
+      N3a:
+        meaning: NCIT:C48715
+      N3b:
+        meaning: NCIT:C48716
+      N3c:
+        meaning: NCIT:C48717
+  ajcc_clinical_tnm_m_enum:
+    permissible_values:
+      MX:
+        meaning: NCIT:C48704
+      M0:
+        meaning: NCIT:C48699
+      M1:
+        meaning: NCIT:C48700
+      M1a:
+        meaning: NCIT:C48701
+      M1b:
+        meaning: NCIT:C48702
+      M1c:
+        meaning: NCIT:C48703
+      M1d:
+        meaning: NCIT:C188301
+  ajcc_clinical_stage_group_enum:
+    permissible_values:
+      Stage 0:
         meaning: NCIT:C28051
-      I:
+      Stage 0a:
+        meaning: NCIT:C27964
+      Stage 0is:
+        meaning: NCIT:C27965
+      Stage I:
         meaning: NCIT:C27966
-      II:
+      Stage IA:
+        meaning: NCIT:C27975
+      Stage IB:
+        meaning: NCIT:C27976
+      Stage IC:
+        meaning: NCIT:C27981
+      Stage II:
         meaning: NCIT:C28054
-      III:
+      Stage IIA:
+        meaning: NCIT:C27967
+      Stage IIB:
+        meaning: NCIT:C27968
+      Stage IIC:
+        meaning: NCIT:C27969
+      Stage III:
         meaning: NCIT:C27970
-      IV:
+      Stage IIIA:
+        meaning: NCIT:C27977
+      Stage IIIB:
+        meaning: NCIT:C27978
+      Stage IIIC:
+        meaning: NCIT:C27982
+      Stage IIIC1:
+        meaning: NCIT:C95179
+      Stage IIIC2:
+        meaning: NCIT:C95180
+      Stage IV:
         meaning: NCIT:C27971
-      III/IV: null
+      Stage IVA:
+        meaning: NCIT:C27979
+      Stage IVB:
+        meaning: NCIT:C27980
+      Stage IVC:
+        meaning: NCIT:C28055
+      Occult:
+        meaning: NCIT:C141461
+  ajcc_pathologic_stage_context_enum:
+    permissible_values:
+      pathologic:
+        meaning: NCIT:C28257
+      post_therapy_pathologic:
+        meaning: NCIT:C205360
+      recurrence_pathologic:
+        meaning: NCIT:C206300
+      autopsy:
+        meaning: NCIT:C206301
+  ajcc_pathologic_tnm_t_enum:
+    permissible_values:
+      TX:
+        meaning: NCIT:C48737
+      T0:
+        meaning: NCIT:C48719
+      Tis:
+        meaning: NCIT:C48738
+      T1:
+        meaning: NCIT:C48720
+      T1mi:
+        meaning: NCIT:C95805
+      T1a:
+        meaning: NCIT:C48721
+      T1b:
+        meaning: NCIT:C48722
+      T1c:
+        meaning: NCIT:C48723
+      T2:
+        meaning: NCIT:C48724
+      T2a:
+        meaning: NCIT:C48725
+      T2b:
+        meaning: NCIT:C48726
+      T2c:
+        meaning: NCIT:C48727
+      T3:
+        meaning: NCIT:C48728
+      T3a:
+        meaning: NCIT:C48729
+      T3b:
+        meaning: NCIT:C48730
+      T3c:
+        meaning: NCIT:C48731
+      T4:
+        meaning: NCIT:C48732
+      T4a:
+        meaning: NCIT:C48733
+      T4b:
+        meaning: NCIT:C48734
+      T4c:
+        meaning: NCIT:C48735
+      T4d:
+        meaning: NCIT:C48736
+  ajcc_pathologic_tnm_n_enum:
+    permissible_values:
+      NX:
+        meaning: NCIT:C48718
+      N0:
+        meaning: NCIT:C48705
+      N1:
+        meaning: NCIT:C48706
+      N1mi:
+        meaning: NCIT:C95955
+      N1a:
+        meaning: NCIT:C48707
+      N1b:
+        meaning: NCIT:C48708
+      N1c:
+        meaning: NCIT:C48709
+      N2:
+        meaning: NCIT:C48786
+      N2a:
+        meaning: NCIT:C48711
+      N2b:
+        meaning: NCIT:C48712
+      N2c:
+        meaning: NCIT:C48713
+      N3:
+        meaning: NCIT:C48714
+      N3a:
+        meaning: NCIT:C48715
+      N3b:
+        meaning: NCIT:C48716
+      N3c:
+        meaning: NCIT:C48717
+  ajcc_pathologic_tnm_m_enum:
+    permissible_values:
+      MX:
+        meaning: NCIT:C48704
+      M0:
+        meaning: NCIT:C48699
+      M1:
+        meaning: NCIT:C48700
+      M1a:
+        meaning: NCIT:C48701
+      M1b:
+        meaning: NCIT:C48702
+      M1c:
+        meaning: NCIT:C48703
+      M1d:
+        meaning: NCIT:C188301
+  ajcc_pathologic_stage_group_enum:
+    permissible_values:
+      Stage 0:
+        meaning: NCIT:C28051
+      Stage 0a:
+        meaning: NCIT:C27964
+      Stage 0is:
+        meaning: NCIT:C27965
+      Stage I:
+        meaning: NCIT:C27966
+      Stage IA:
+        meaning: NCIT:C27975
+      Stage IB:
+        meaning: NCIT:C27976
+      Stage IC:
+        meaning: NCIT:C27981
+      Stage II:
+        meaning: NCIT:C28054
+      Stage IIA:
+        meaning: NCIT:C27967
+      Stage IIB:
+        meaning: NCIT:C27968
+      Stage IIC:
+        meaning: NCIT:C27969
+      Stage III:
+        meaning: NCIT:C27970
+      Stage IIIA:
+        meaning: NCIT:C27977
+      Stage IIIB:
+        meaning: NCIT:C27978
+      Stage IIIC:
+        meaning: NCIT:C27982
+      Stage IIIC1:
+        meaning: NCIT:C95179
+      Stage IIIC2:
+        meaning: NCIT:C95180
+      Stage IV:
+        meaning: NCIT:C27971
+      Stage IVA:
+        meaning: NCIT:C27979
+      Stage IVB:
+        meaning: NCIT:C27980
+      Stage IVC:
+        meaning: NCIT:C28055
+      Occult:
+        meaning: NCIT:C141461
+  stage_missing_reason_enum:
+    permissible_values:
+      Not Applicable:
+        meaning: NCIT:C48660
+      Unstaged: null
+      Unknown:
+        meaning: NCIT:C17998
+      Not Reported:
+        meaning: NCIT:C43234
   vital_status_enum:
     permissible_values:
       Dead:

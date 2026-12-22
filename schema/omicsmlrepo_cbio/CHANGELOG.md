@@ -7,6 +7,36 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [5.0.0] - 2026-12-22
+
+- **Tumor staging overhaul**: `tumor_staging_ajcc` (static_enum) and
+  `tumor_staging_tnm` (regexp) are **removed**, replaced by 13 atomic AJCC
+  staging fields (all `static_enum`, from the TNM staging curation,
+  `tnm_staging_schema`): `staging_system`, `ajcc_staging_edition`,
+  `ajcc_clinical_stage_context`, `ajcc_clinical_tnm_t`, `ajcc_clinical_tnm_n`,
+  `ajcc_clinical_tnm_m`, `ajcc_clinical_stage_group`,
+  `ajcc_pathologic_stage_context`, `ajcc_pathologic_tnm_t`,
+  `ajcc_pathologic_tnm_n`, `ajcc_pathologic_tnm_m`,
+  `ajcc_pathologic_stage_group`, `stage_missing_reason`.
+  - NCIt term IDs resolved against NCI EVS (NCIt 26.11e) for every value
+    except `stage_missing_reason`'s `Unstaged`, which has no NCIt concept
+    (empty slot). T/N/M categories use the generic `* TNM Finding` concepts,
+    stage groups the generic `Stage *` concepts; `staging_system` maps AJCC,
+    UICC and FIGO to the maintaining organizations (`NCIT:C39315`,
+    `NCIT:C39434`, `NCIT:C89808`) and INRG and Ann Arbor to their staging
+    systems (`NCIT:C133427`, `NCIT:C54179`).
+  - The four long lists (`ajcc_clinical_tnm_t`, `ajcc_clinical_stage_group`,
+    `ajcc_pathologic_tnm_t`, `ajcc_pathologic_stage_group`; 21–22 values
+    each) live in the `@static_values` sidecar
+    (`omicsmlprepo_cbio_static_values.csv`); the rest are inline.
+- **Field renames** (snake_case / cBioPortal-neutral naming):
+  `body_site` → `primary_site`, `patientId` → `patient_id`,
+  `sampleId` → `sample_id`, `studyId` → `study_id`. Descriptions, corpus
+  settings and allowed values are unchanged;
+  `omicsmlprepo_cbio_value_examples.json` keys renamed to match.
+- Major bump: fields removed and renamed.
+- All artifacts rebuilt (LinkML, target_attrs, allowed-values JSON).
+
 ## [4.0.0] - 2026-12-20
 
 - `histology`: its 237 static allowed values and term IDs moved out of the

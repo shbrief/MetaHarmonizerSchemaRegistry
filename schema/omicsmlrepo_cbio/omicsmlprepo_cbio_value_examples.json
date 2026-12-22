@@ -28,7 +28,7 @@
    "African Ancestry;European Ancestry",
    "Greater Middle Eastern (Middle Eastern or North African or Persian);European Ancestry"
   ],
-  "body_site": [
+  "primary_site": [
    "Lung",
    "Breast",
    "Prostate Gland",

@@ -3,9 +3,9 @@
   "model": "claude-haiku-4-5-20251001",
   "prompt_version": "cancer_genomics",
   "source_schema": "omicsmlprepo_cbio_target_attrs.csv",
-  "n_target_fields": 44,
-  "n_alias_rows": 779,
-  "n_unique_sources": 770,
-  "started_at": "2026-07-01T20:18:47",
-  "finished_at": "2026-07-01T20:20:00"
+  "n_target_fields": 55,
+  "n_alias_rows": 789,
+  "n_unique_sources": 779,
+  "started_at": "2026-12-22T15:12:12",
+  "finished_at": "2026-12-22T15:14:11"
 }
