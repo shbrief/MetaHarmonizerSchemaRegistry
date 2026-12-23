@@ -7,6 +7,40 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [7.0.0] - 2026-12-23
+
+- Full-label treatment extended to the remaining staging lists, completing
+  the 6.0.0 relabeling (per-id lookup against NCI EVS, NCIt 26.11e):
+  - `staging_system`: `AJCC` → `American Joint Committee on Cancer`,
+    `UICC` → `Union for International Cancer Control`, `FIGO` →
+    `Federation of Gynecology and Obstetrics`, `INRG` →
+    `International Neuroblastoma Risk Group Staging System`, `Ann Arbor` →
+    `Ann Arbor Lymphoma Staging System`. Term IDs unchanged; NCIt has no
+    staging-system concepts for AJCC/UICC/FIGO, so the organization
+    concepts stand.
+  - `ajcc_staging_edition`: `6th Edition` →
+    `AJCC Cancer Staging Manual 6th Edition` (likewise 7th and 8th),
+    `9th Version` → `AJCC Cancer Staging System Version 9`.
+  - `ajcc_clinical_stage_context`: `clinical` → `Clinical Staging`,
+    `post_therapy_clinical` → `Posttherapy Clinical TNM Finding`,
+    `recurrence_clinical` → `Recurrence Staging`.
+  - `ajcc_pathologic_stage_context` (already in the sidecar, missed in
+    6.0.0): `pathologic` → `Pathological Staging`,
+    `post_therapy_pathologic` → `Post Neoadjuvant Pathological Staging`,
+    `recurrence_pathologic` → `Recurrence Staging`, `autopsy` →
+    `Autopsy Staging`. `Recurrence Staging` (NCIT:C206300) is NCIt's
+    single recurrence-staging concept, shared by the clinical and
+    pathologic context fields.
+  - `stage_missing_reason` already carries the preferred names
+    (`Unstaged` has no NCIt concept) — unchanged.
+- With the full labels, `staging_system` (204 characters),
+  `ajcc_staging_edition` (153) and `ajcc_clinical_stage_context` (68)
+  exceed the 60-character criterion and move to the
+  `@static_values` sidecar (now 16 fields, 401 rows).
+- Major bump: the old short labels stop being allowed values.
+- LinkML and allowed-values artifacts rebuilt; target_attrs and alias
+  dictionary unchanged (no field was added, removed or renamed).
+
 ## [6.0.0] - 2026-12-22
 
 - Sidecar labels of the four AJCC staging lists replaced with the NCIt

@@ -766,22 +766,22 @@
     "Interferon Therapy"
   ],
   "staging_system": [
-    "AJCC",
-    "UICC",
-    "FIGO",
-    "INRG",
-    "Ann Arbor"
+    "American Joint Committee on Cancer",
+    "Union for International Cancer Control",
+    "Federation of Gynecology and Obstetrics",
+    "International Neuroblastoma Risk Group Staging System",
+    "Ann Arbor Lymphoma Staging System"
   ],
   "ajcc_staging_edition": [
-    "6th Edition",
-    "7th Edition",
-    "8th Edition",
-    "9th Version"
+    "AJCC Cancer Staging Manual 6th Edition",
+    "AJCC Cancer Staging Manual 7th Edition",
+    "AJCC Cancer Staging Manual 8th Edition",
+    "AJCC Cancer Staging System Version 9"
   ],
   "ajcc_clinical_stage_context": [
-    "clinical",
-    "post_therapy_clinical",
-    "recurrence_clinical"
+    "Clinical Staging",
+    "Posttherapy Clinical TNM Finding",
+    "Recurrence Staging"
   ],
   "ajcc_clinical_tnm_t": [
     "TX TNM Finding",
@@ -857,10 +857,10 @@
     "Occult Stage"
   ],
   "ajcc_pathologic_stage_context": [
-    "pathologic",
-    "post_therapy_pathologic",
-    "recurrence_pathologic",
-    "autopsy"
+    "Pathological Staging",
+    "Post Neoadjuvant Pathological Staging",
+    "Recurrence Staging",
+    "Autopsy Staging"
   ],
   "ajcc_pathologic_tnm_t": [
     "TX TNM Finding",

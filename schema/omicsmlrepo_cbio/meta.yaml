@@ -6,14 +6,14 @@
 # roots narrowed; minor = a field, allowed value or root added, a missing term
 # ID filled in; patch = descriptions and typos that change no value.
 schema: omicsmlrepo_cbio
-version: "6.0.0"
-date: "2026-12-22"
+version: "7.0.0"
+date: "2026-12-23"
 description: "cBioPortal harmonized metadata (OmicsMLRepo data dictionary)"
 tables:
   - omicsmlprepo_cbio_schema.csv
 # Closed lists whose allowedvalues cell would exceed 60 characters live in
 # omicsmlprepo_cbio_static_values.csv (the @static_values sidecar,
-# docs/target_schema.md §5): histology and 12 other fields. Consumers that
+# docs/target_schema.md §5): histology and 15 other fields. Consumers that
 # read the raw table must resolve the sentinel; the registry scripts do, and
 # MetaHarmonizer needs a version with sidecar support.
 build:            # table -> artifact prefix for build_schema_artifacts.{py,R}

@@ -1,7 +1,7 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 6.0.0
-last_updated_on: '2026-12-22'
+version: 7.0.0
+last_updated_on: '2026-12-23'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -1275,33 +1275,33 @@ enums:
         is_direct: false
   staging_system_enum:
     permissible_values:
-      AJCC:
+      American Joint Committee on Cancer:
         meaning: NCIT:C39315
-      UICC:
+      Union for International Cancer Control:
         meaning: NCIT:C39434
-      FIGO:
+      Federation of Gynecology and Obstetrics:
         meaning: NCIT:C89808
-      INRG:
+      International Neuroblastoma Risk Group Staging System:
         meaning: NCIT:C133427
-      Ann Arbor:
+      Ann Arbor Lymphoma Staging System:
         meaning: NCIT:C54179
   ajcc_staging_edition_enum:
     permissible_values:
-      6th Edition:
+      AJCC Cancer Staging Manual 6th Edition:
         meaning: NCIT:C186612
-      7th Edition:
+      AJCC Cancer Staging Manual 7th Edition:
         meaning: NCIT:C125755
-      8th Edition:
+      AJCC Cancer Staging Manual 8th Edition:
         meaning: NCIT:C146985
-      9th Version:
+      AJCC Cancer Staging System Version 9:
         meaning: NCIT:C186613
   ajcc_clinical_stage_context_enum:
     permissible_values:
-      clinical:
+      Clinical Staging:
         meaning: NCIT:C200641
-      post_therapy_clinical:
+      Posttherapy Clinical TNM Finding:
         meaning: NCIT:C143081
-      recurrence_clinical:
+      Recurrence Staging:
         meaning: NCIT:C206300
   ajcc_clinical_tnm_t_enum:
     permissible_values:
@@ -1443,13 +1443,13 @@ enums:
         meaning: NCIT:C141461
   ajcc_pathologic_stage_context_enum:
     permissible_values:
-      pathologic:
+      Pathological Staging:
         meaning: NCIT:C28257
-      post_therapy_pathologic:
+      Post Neoadjuvant Pathological Staging:
         meaning: NCIT:C205360
-      recurrence_pathologic:
+      Recurrence Staging:
         meaning: NCIT:C206300
-      autopsy:
+      Autopsy Staging:
         meaning: NCIT:C206301
   ajcc_pathologic_tnm_t_enum:
     permissible_values:
