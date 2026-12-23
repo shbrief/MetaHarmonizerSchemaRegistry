@@ -6,18 +6,16 @@
 # roots narrowed; minor = a field, allowed value or root added, a missing term
 # ID filled in; patch = descriptions and typos that change no value.
 schema: omicsmlrepo_cbio
-version: "5.0.0"
+version: "6.0.0"
 date: "2026-12-22"
 description: "cBioPortal harmonized metadata (OmicsMLRepo data dictionary)"
 tables:
   - omicsmlprepo_cbio_schema.csv
-# Long closed lists live in omicsmlprepo_cbio_static_values.csv (the
-# @static_values sidecar, docs/target_schema.md §5): histology's 237 values,
-# and the AJCC T-category and stage-group lists of ajcc_clinical_tnm_t,
-# ajcc_clinical_stage_group, ajcc_pathologic_tnm_t,
-# ajcc_pathologic_stage_group. Consumers that read the raw table must resolve
-# the sentinel; the registry scripts do, and MetaHarmonizer needs a version
-# with sidecar support.
+# Closed lists whose allowedvalues cell would exceed 60 characters live in
+# omicsmlprepo_cbio_static_values.csv (the @static_values sidecar,
+# docs/target_schema.md §5): histology and 12 other fields. Consumers that
+# read the raw table must resolve the sentinel; the registry scripts do, and
+# MetaHarmonizer needs a version with sidecar support.
 build:            # table -> artifact prefix for build_schema_artifacts.{py,R}
   omicsmlprepo_cbio_schema.csv: omicsmlprepo_cbio
 lint: report      # report: lint errors are shown; blocking: they fail CI

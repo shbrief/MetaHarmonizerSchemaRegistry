@@ -7,6 +7,39 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [6.0.0] - 2026-12-22
+
+- Sidecar labels of the four AJCC staging lists replaced with the NCIt
+  preferred names of their term IDs (per-id lookup against NCI EVS, NCIt
+  26.11e): all 21 T categories in `ajcc_clinical_tnm_t` and
+  `ajcc_pathologic_tnm_t` (`TX` → `TX TNM Finding`, …, `Tis` →
+  `pTis TNM Finding`), and `Occult` → `Occult Stage` in
+  `ajcc_clinical_stage_group` and `ajcc_pathologic_stage_group`; the other
+  stage-group labels already were the preferred names. `histology`'s 237
+  sidecar labels were verified against the same lookup and already match —
+  unchanged. Major bump: the old short labels (`TX`, `T1`, …, `Occult`)
+  stop being allowed values.
+- Inline lists (`*_tnm_n`, `*_tnm_m`, `staging_system`, contexts, editions,
+  `stage_missing_reason`) keep their short labels; only the sidecar was
+  renamed.
+- N and M category labels replaced with the NCIt preferred names of their
+  term IDs, like the T categories: `NX` → `NX TNM Finding`, …,
+  `M1d` → `M1d TNM Finding`, in `ajcc_clinical_tnm_n`,
+  `ajcc_pathologic_tnm_n`, `ajcc_clinical_tnm_m` and
+  `ajcc_pathologic_tnm_m` (per-id names from the same NCI EVS / NCIt 26.11e
+  lookups as the T relabeling).
+- `@static_values` externalization criterion changed registry-wide from a
+  label count (hint at 20+ labels) to cell length (`allowedvalues` over 60
+  characters), in `scripts/schema_sidecar.py`, the lint and
+  docs/target_schema.md §5. Applied here: `ethnicity`, `sample_type`,
+  `smoker`, `ajcc_pathologic_stage_context` and, with their full labels,
+  the four `*_tnm_n`/`*_tnm_m` lists moved to the sidecar;
+  `ancestry` (55 characters) and `ajcc_clinical_stage_context`
+  (50 characters) stay inline. **The externalization changed no value**:
+  resolving the sidecar reproduces the same lists as inline cells.
+- LinkML and allowed-values artifacts rebuilt; target_attrs and alias
+  artifacts are unchanged.
+
 ## [5.0.0] - 2026-12-22
 
 - **Tumor staging overhaul**: `tumor_staging_ajcc` (static_enum) and

@@ -266,9 +266,10 @@ def check_row(rep: Report, r: dict, seen: set, externalized: set = frozenset()):
                 if len(set(labels)) != len(labels):
                     rep.warn(w, "allowedvalues has duplicate labels")
                 if (name not in externalized
-                        and len(labels) >= schema_sidecar.EXTERNALIZE_HINT):
-                    rep.warn(w, f"{len(labels)} labels inline — consider moving "
-                                f"them to the {schema_sidecar.SENTINEL} sidecar "
+                        and len(av) > schema_sidecar.EXTERNALIZE_HINT_CHARS):
+                    rep.warn(w, f"allowedvalues is {len(av)} characters inline — "
+                                f"consider moving the list to the "
+                                f"{schema_sidecar.SENTINEL} sidecar "
                                 "(docs/target_schema.md §5)")
         elif "regexp" in types:
             if is_na(av):

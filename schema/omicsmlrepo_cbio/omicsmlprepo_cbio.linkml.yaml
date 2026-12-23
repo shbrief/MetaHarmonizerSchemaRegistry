@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 5.0.0
+version: 6.0.0
 last_updated_on: '2026-12-22'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -1305,95 +1305,95 @@ enums:
         meaning: NCIT:C206300
   ajcc_clinical_tnm_t_enum:
     permissible_values:
-      TX:
+      TX TNM Finding:
         meaning: NCIT:C48737
-      T0:
+      T0 TNM Finding:
         meaning: NCIT:C48719
-      Tis:
+      pTis TNM Finding:
         meaning: NCIT:C48738
-      T1:
+      T1 TNM Finding:
         meaning: NCIT:C48720
-      T1mi:
+      T1mi TNM Finding:
         meaning: NCIT:C95805
-      T1a:
+      T1a TNM Finding:
         meaning: NCIT:C48721
-      T1b:
+      T1b TNM Finding:
         meaning: NCIT:C48722
-      T1c:
+      T1c TNM Finding:
         meaning: NCIT:C48723
-      T2:
+      T2 TNM Finding:
         meaning: NCIT:C48724
-      T2a:
+      T2a TNM Finding:
         meaning: NCIT:C48725
-      T2b:
+      T2b TNM Finding:
         meaning: NCIT:C48726
-      T2c:
+      T2c TNM Finding:
         meaning: NCIT:C48727
-      T3:
+      T3 TNM Finding:
         meaning: NCIT:C48728
-      T3a:
+      T3a TNM Finding:
         meaning: NCIT:C48729
-      T3b:
+      T3b TNM Finding:
         meaning: NCIT:C48730
-      T3c:
+      T3c TNM Finding:
         meaning: NCIT:C48731
-      T4:
+      T4 TNM Finding:
         meaning: NCIT:C48732
-      T4a:
+      T4a TNM Finding:
         meaning: NCIT:C48733
-      T4b:
+      T4b TNM Finding:
         meaning: NCIT:C48734
-      T4c:
+      T4c TNM Finding:
         meaning: NCIT:C48735
-      T4d:
+      T4d TNM Finding:
         meaning: NCIT:C48736
   ajcc_clinical_tnm_n_enum:
     permissible_values:
-      NX:
+      NX TNM Finding:
         meaning: NCIT:C48718
-      N0:
+      N0 TNM Finding:
         meaning: NCIT:C48705
-      N1:
+      N1 TNM Finding:
         meaning: NCIT:C48706
-      N1mi:
+      N1mi TNM Finding:
         meaning: NCIT:C95955
-      N1a:
+      N1a TNM Finding:
         meaning: NCIT:C48707
-      N1b:
+      N1b TNM Finding:
         meaning: NCIT:C48708
-      N1c:
+      N1c TNM Finding:
         meaning: NCIT:C48709
-      N2:
+      N2 TNM Finding:
         meaning: NCIT:C48786
-      N2a:
+      N2a TNM Finding:
         meaning: NCIT:C48711
-      N2b:
+      N2b TNM Finding:
         meaning: NCIT:C48712
-      N2c:
+      N2c TNM Finding:
         meaning: NCIT:C48713
-      N3:
+      N3 TNM Finding:
         meaning: NCIT:C48714
-      N3a:
+      N3a TNM Finding:
         meaning: NCIT:C48715
-      N3b:
+      N3b TNM Finding:
         meaning: NCIT:C48716
-      N3c:
+      N3c TNM Finding:
         meaning: NCIT:C48717
   ajcc_clinical_tnm_m_enum:
     permissible_values:
-      MX:
+      MX TNM Finding:
         meaning: NCIT:C48704
-      M0:
+      M0 TNM Finding:
         meaning: NCIT:C48699
-      M1:
+      M1 TNM Finding:
         meaning: NCIT:C48700
-      M1a:
+      M1a TNM Finding:
         meaning: NCIT:C48701
-      M1b:
+      M1b TNM Finding:
         meaning: NCIT:C48702
-      M1c:
+      M1c TNM Finding:
         meaning: NCIT:C48703
-      M1d:
+      M1d TNM Finding:
         meaning: NCIT:C188301
   ajcc_clinical_stage_group_enum:
     permissible_values:
@@ -1439,7 +1439,7 @@ enums:
         meaning: NCIT:C27980
       Stage IVC:
         meaning: NCIT:C28055
-      Occult:
+      Occult Stage:
         meaning: NCIT:C141461
   ajcc_pathologic_stage_context_enum:
     permissible_values:
@@ -1453,95 +1453,95 @@ enums:
         meaning: NCIT:C206301
   ajcc_pathologic_tnm_t_enum:
     permissible_values:
-      TX:
+      TX TNM Finding:
         meaning: NCIT:C48737
-      T0:
+      T0 TNM Finding:
         meaning: NCIT:C48719
-      Tis:
+      pTis TNM Finding:
         meaning: NCIT:C48738
-      T1:
+      T1 TNM Finding:
         meaning: NCIT:C48720
-      T1mi:
+      T1mi TNM Finding:
         meaning: NCIT:C95805
-      T1a:
+      T1a TNM Finding:
         meaning: NCIT:C48721
-      T1b:
+      T1b TNM Finding:
         meaning: NCIT:C48722
-      T1c:
+      T1c TNM Finding:
         meaning: NCIT:C48723
-      T2:
+      T2 TNM Finding:
         meaning: NCIT:C48724
-      T2a:
+      T2a TNM Finding:
         meaning: NCIT:C48725
-      T2b:
+      T2b TNM Finding:
         meaning: NCIT:C48726
-      T2c:
+      T2c TNM Finding:
         meaning: NCIT:C48727
-      T3:
+      T3 TNM Finding:
         meaning: NCIT:C48728
-      T3a:
+      T3a TNM Finding:
         meaning: NCIT:C48729
-      T3b:
+      T3b TNM Finding:
         meaning: NCIT:C48730
-      T3c:
+      T3c TNM Finding:
         meaning: NCIT:C48731
-      T4:
+      T4 TNM Finding:
         meaning: NCIT:C48732
-      T4a:
+      T4a TNM Finding:
         meaning: NCIT:C48733
-      T4b:
+      T4b TNM Finding:
         meaning: NCIT:C48734
-      T4c:
+      T4c TNM Finding:
         meaning: NCIT:C48735
-      T4d:
+      T4d TNM Finding:
         meaning: NCIT:C48736
   ajcc_pathologic_tnm_n_enum:
     permissible_values:
-      NX:
+      NX TNM Finding:
         meaning: NCIT:C48718
-      N0:
+      N0 TNM Finding:
         meaning: NCIT:C48705
-      N1:
+      N1 TNM Finding:
         meaning: NCIT:C48706
-      N1mi:
+      N1mi TNM Finding:
         meaning: NCIT:C95955
-      N1a:
+      N1a TNM Finding:
         meaning: NCIT:C48707
-      N1b:
+      N1b TNM Finding:
         meaning: NCIT:C48708
-      N1c:
+      N1c TNM Finding:
         meaning: NCIT:C48709
-      N2:
+      N2 TNM Finding:
         meaning: NCIT:C48786
-      N2a:
+      N2a TNM Finding:
         meaning: NCIT:C48711
-      N2b:
+      N2b TNM Finding:
         meaning: NCIT:C48712
-      N2c:
+      N2c TNM Finding:
         meaning: NCIT:C48713
-      N3:
+      N3 TNM Finding:
         meaning: NCIT:C48714
-      N3a:
+      N3a TNM Finding:
         meaning: NCIT:C48715
-      N3b:
+      N3b TNM Finding:
         meaning: NCIT:C48716
-      N3c:
+      N3c TNM Finding:
         meaning: NCIT:C48717
   ajcc_pathologic_tnm_m_enum:
     permissible_values:
-      MX:
+      MX TNM Finding:
         meaning: NCIT:C48704
-      M0:
+      M0 TNM Finding:
         meaning: NCIT:C48699
-      M1:
+      M1 TNM Finding:
         meaning: NCIT:C48700
-      M1a:
+      M1a TNM Finding:
         meaning: NCIT:C48701
-      M1b:
+      M1b TNM Finding:
         meaning: NCIT:C48702
-      M1c:
+      M1c TNM Finding:
         meaning: NCIT:C48703
-      M1d:
+      M1d TNM Finding:
         meaning: NCIT:C188301
   ajcc_pathologic_stage_group_enum:
     permissible_values:
@@ -1587,7 +1587,7 @@ enums:
         meaning: NCIT:C27980
       Stage IVC:
         meaning: NCIT:C28055
-      Occult:
+      Occult Stage:
         meaning: NCIT:C141461
   stage_missing_reason_enum:
     permissible_values:

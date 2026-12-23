@@ -275,8 +275,8 @@ misaligned-parallel-lists mistake impossible. One sidecar serves every
 externalized field of its table, keyed by `col.name`. The registry scripts
 (lint, both builders, validation) resolve the sentinel; the lint errors on a
 sentinel without sidecar rows, orphan sidecar rows, and duplicate labels, and
-hints when an inline list reaches 20 values. Keep short lists inline — the
-sidecar is for lists too long to read as a cell.
+hints when an inline `allowedvalues` cell passes 60 characters. Keep short
+lists inline — the sidecar is for lists too long to read as a cell.
 
 **MetaHarmonizer support.** `harmonize()` (`schema_vocab`) and
 `CombinedCorpusBuilder` read these columns with one parser,
@@ -422,7 +422,7 @@ vocabulary resolved to no terms (these become passthrough fields).
 - [ ] Numeric, ID, date and free-text fields have **no** roots
 - [ ] `static_enum` lists have `static.enum` IDs in the same length and order;
       `custom_enum` lists have `static.enum = NA`
-- [ ] Long lists (20+ values) are in `<prefix>_static_values.csv` with
+- [ ] Long lists (`allowedvalues` over 60 characters) are in `<prefix>_static_values.csv` with
       `@static_values` in the table's cells (§5)
 - [ ] Patterns are in `regexp` rows
 - [ ] `description` is filled in

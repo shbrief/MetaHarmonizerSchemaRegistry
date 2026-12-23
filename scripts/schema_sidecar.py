@@ -32,8 +32,9 @@ from pathlib import Path
 
 SENTINEL = "@static_values"
 SIDECAR_COLUMNS = ["col.name", "label", "id"]
-# Inline lists at or past this many labels get a lint hint to externalize.
-EXTERNALIZE_HINT = 20
+# Inline allowedvalues cells longer than this many characters get a lint hint
+# to externalize.
+EXTERNALIZE_HINT_CHARS = 60
 
 
 def sidecar_path(schema_path) -> Path:
