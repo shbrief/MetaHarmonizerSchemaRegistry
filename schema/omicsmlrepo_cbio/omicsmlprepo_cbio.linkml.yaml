@@ -1,6 +1,6 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 8.0.0
+version: 9.0.0
 last_updated_on: '2026-12-29'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
@@ -1268,13 +1268,13 @@ enums:
         meaning: NCIT:C69062
   treatment_reason_enum:
     permissible_values:
-      Neoadjuvant:
+      Neoadjuvant Therapy:
         meaning: NCIT:C15665
-      Adjuvant:
+      Adjuvant Therapy:
         meaning: NCIT:C15675
-      Palliative:
+      Palliative Therapy:
         meaning: NCIT:C15292
-      Curative:
+      Curative Therapy:
         meaning: NCIT:C185614
   treatment_type_enum:
     include:

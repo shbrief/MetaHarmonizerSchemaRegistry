@@ -7,6 +7,23 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [9.0.0] - 2026-12-29
+
+- `treatment_reason`: all four labels renamed to the NCIt preferred
+  names of their unchanged term IDs (verified against NCI EVS):
+  `Neoadjuvant` → `Neoadjuvant Therapy` (`NCIT:C15665`), `Adjuvant` →
+  `Adjuvant Therapy` (`NCIT:C15675`), `Palliative` →
+  `Palliative Therapy` (`NCIT:C15292`) and `Curative` →
+  `Curative Therapy` (`NCIT:C185614`). This reverses 3.0.0's deliberate
+  bare-intent-word labeling (as in GDC's `treatment_intent_type`) in
+  favor of the registry-wide preferred-name convention (6.0.0/7.0.0).
+  Major bump: the bare labels stop being allowed values.
+- With the full labels the list (72 characters) exceeds the
+  60-character criterion and moves to the `@static_values` sidecar
+  (now 20 fields, 420 rows).
+- LinkML and allowed-values artifacts rebuilt; target_attrs and alias
+  dictionary unchanged.
+
 ## [8.0.0] - 2026-12-29
 
 - `metastatic_site`: four static allowed values added alongside

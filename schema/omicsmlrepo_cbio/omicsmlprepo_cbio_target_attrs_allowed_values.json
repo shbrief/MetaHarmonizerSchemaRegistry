@@ -717,10 +717,10 @@
     "Hydroxyurea"
   ],
   "treatment_reason": [
-    "Neoadjuvant",
-    "Adjuvant",
-    "Palliative",
-    "Curative"
+    "Neoadjuvant Therapy",
+    "Adjuvant Therapy",
+    "Palliative Therapy",
+    "Curative Therapy"
   ],
   "treatment_type": [
     "Not Reported",

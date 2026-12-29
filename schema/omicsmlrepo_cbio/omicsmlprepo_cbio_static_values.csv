@@ -415,3 +415,7 @@
 "treatment_type","Not Applicable","NCIT:C48660"
 "treatment_type","Not Otherwise Specified","NCIT:C19594"
 "treatment_type","Not Used","NCIT:C69062"
+"treatment_reason","Neoadjuvant Therapy","NCIT:C15665"
+"treatment_reason","Adjuvant Therapy","NCIT:C15675"
+"treatment_reason","Palliative Therapy","NCIT:C15292"
+"treatment_reason","Curative Therapy","NCIT:C185614"
