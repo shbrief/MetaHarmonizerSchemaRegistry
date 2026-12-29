@@ -7,6 +7,40 @@ is tagged `omicsmlrepo_cbio-v<version>`.
 
 Add new entries under a heading `## [x.y.z] - YYYY-MM-DD` matching `meta.yaml`.
 
+## [8.0.0] - 2026-12-29
+
+- `metastatic_site`: four static allowed values added alongside
+  `None or Not Applicable`, for records where the metastatic site is
+  absent for an administrative rather than anatomical reason:
+  `Not Reported` (`NCIT:C43234`), `Unknown` (`NCIT:C17998`),
+  `Not Applicable` (`NCIT:C48660`) and `Not Otherwise Specified`
+  (`NCIT:C19594`). All four labels are the NCIt preferred names
+  (verified against NCI EVS), matching `ancestry`/`ethnicity`'s use of
+  `C19594`. The dynamic anatomy roots and excludes are unchanged.
+- `treatment_name`, `treatment_type`: corpus type widened from
+  `dynamic_enum` to `dynamic_enum|static_enum`, adding the same four
+  values plus `Not Used` (`NCIT:C69062`) for records where treatment
+  information was not collected, not released or no treatment was used.
+  None of the five sits under the therapy roots
+  (`NCIT:C1909`/`NCIT:C25218`), so they cannot be reached dynamically;
+  all labels are the NCIt preferred names (verified against NCI EVS).
+  Roots and properties are unchanged.
+- All three lists exceed the 60-character `allowedvalues` criterion
+  (89, 68 and 68 characters) and live in the `@static_values` sidecar
+  (now 19 fields, 416 rows). Major bump per the 4.0.0 precedent:
+  a consumer reading the raw `metastatic_site` row without resolving
+  the sentinel loses the previously inline `None or Not Applicable`.
+  **Resolving the sidecar loses nothing**: the 7.0.0 value is that
+  list's first entry, and the treatment fields had no inline values.
+- Repair: the 7.0.0 commit had silently reverted `patient_id`, `sample_id`
+  and `study_id` to their pre-5.0.0 camelCase names (`patientId`,
+  `sampleId`, `studyId`) in the table only — no CHANGELOG entry, and the
+  committed artifacts (LinkML, target_attrs, alias dictionary) kept the
+  snake_case names, leaving the table out of sync with its artifacts.
+  The table is restored to the documented 5.0.0 names.
+- LinkML and allowed-values artifacts rebuilt; target_attrs and alias
+  dictionary unchanged (no field was added, removed or renamed).
+
 ## [7.0.0] - 2026-12-23
 
 - Full-label treatment extended to the remaining staging lists, completing

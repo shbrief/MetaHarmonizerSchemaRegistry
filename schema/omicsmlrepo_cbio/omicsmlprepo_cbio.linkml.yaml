@@ -1,7 +1,7 @@
 id: https://w3id.org/omicsmlrepo/omicsmlprepo_cbio
 name: omicsmlprepo_cbio
-version: 7.0.0
-last_updated_on: '2026-12-23'
+version: 8.0.0
+last_updated_on: '2026-12-29'
 description: omicsmlprepo_cbio schema for the MetaHarmonizer ecosystem
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -1084,6 +1084,14 @@ enums:
     permissible_values:
       None or Not Applicable:
         meaning: NCIT:C18902
+      Not Reported:
+        meaning: NCIT:C43234
+      Unknown:
+        meaning: NCIT:C17998
+      Not Applicable:
+        meaning: NCIT:C48660
+      Not Otherwise Specified:
+        meaning: NCIT:C19594
   molecular_subtype_enum:
     include:
     - reachable_from:
@@ -1247,6 +1255,17 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+    permissible_values:
+      Not Reported:
+        meaning: NCIT:C43234
+      Unknown:
+        meaning: NCIT:C17998
+      Not Applicable:
+        meaning: NCIT:C48660
+      Not Otherwise Specified:
+        meaning: NCIT:C19594
+      Not Used:
+        meaning: NCIT:C69062
   treatment_reason_enum:
     permissible_values:
       Neoadjuvant:
@@ -1273,6 +1292,17 @@ enums:
         relationship_types:
         - rdfs:subClassOf
         is_direct: false
+    permissible_values:
+      Not Reported:
+        meaning: NCIT:C43234
+      Unknown:
+        meaning: NCIT:C17998
+      Not Applicable:
+        meaning: NCIT:C48660
+      Not Otherwise Specified:
+        meaning: NCIT:C19594
+      Not Used:
+        meaning: NCIT:C69062
   staging_system_enum:
     permissible_values:
       American Joint Committee on Cancer:

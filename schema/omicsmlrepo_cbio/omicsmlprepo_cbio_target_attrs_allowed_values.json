@@ -520,6 +520,10 @@
   ],
   "metastatic_site": [
     "None or Not Applicable",
+    "Not Reported",
+    "Unknown",
+    "Not Applicable",
+    "Not Otherwise Specified",
     "Colon",
     "Rectum",
     "Limb",
@@ -656,6 +660,11 @@
     "immortal fibroblast cell line cell"
   ],
   "treatment_name": [
+    "Not Reported",
+    "Unknown",
+    "Not Applicable",
+    "Not Otherwise Specified",
+    "Not Used",
     "Platinum",
     "Oxaliplatin",
     "Cisplatin",
@@ -714,6 +723,11 @@
     "Curative"
   ],
   "treatment_type": [
+    "Not Reported",
+    "Unknown",
+    "Not Applicable",
+    "Not Otherwise Specified",
+    "Not Used",
     "Chemotherapy",
     "Radiation Therapy",
     "Cytotoxic Chemotherapy",
